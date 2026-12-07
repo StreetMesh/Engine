@@ -2,7 +2,7 @@
 // examples/ and ?scene= its scene; by default the Old Town Mall.
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import * as THREE from 'three'
-import { Engine } from '../src/index.ts'
+import { Engine, type Weather } from '../src/index.ts'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!
 const status = document.querySelector<HTMLElement>('#status')!
@@ -11,12 +11,15 @@ const experience = query.get('experience') ?? 'old-town-mall'
 const scene = query.get('scene') ?? `scenes/${experience}.json`
 
 const engine = new Engine(canvas)
+// ?hour=21&weather=rain shows the scene at another time or in other weather than its own.
+const hour = query.get('hour')
 const fit = () => engine.resize(canvas.clientWidth, canvas.clientHeight)
 window.addEventListener('resize', fit)
 fit()
 
 try {
     await engine.open(`/examples/${experience}/`, scene)
+    if (hour !== null) engine.setEnvironment({ sky: 'daylight', hour: Number(hour), weather: (query.get('weather') ?? 'clear') as Weather })
     status.textContent = ''
 } catch (failure) {
     status.textContent = failure instanceof Error ? failure.message : String(failure)

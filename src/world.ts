@@ -20,6 +20,8 @@ export interface Entity {
     asset?: Asset
     // The levels of detail loaded so far, by level, and the one shown.
     levels?: { loaded: Map<number, THREE.Object3D>; shown: number | null }
+    // A model's window glass, which glows as the sky darkens.
+    windowGlass?: THREE.MeshStandardMaterial[]
 }
 
 export function createWorld(): World<Entity> {
