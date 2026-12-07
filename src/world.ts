@@ -3,6 +3,7 @@
 import { World } from 'miniplex'
 import * as THREE from 'three'
 import type { Asset, EnvironmentComponent, ModelComponent, SiteComponent, SpawnComponent, Transform } from './formats.ts'
+import type { Ground } from './site/ground.ts'
 
 export interface Entity {
     id: string
@@ -20,6 +21,9 @@ export interface Entity {
     asset?: Asset
     // The levels of detail loaded so far, by level, and the one shown.
     levels?: { loaded: Map<number, THREE.Object3D>; shown: number | null }
+    // A Site's ground, in its own frame, and its map's buildings as blocks, when the map shows.
+    ground?: Ground
+    blocks?: THREE.Mesh
 }
 
 export function createWorld(): World<Entity> {

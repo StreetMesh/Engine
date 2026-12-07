@@ -15,12 +15,18 @@ Engine refuses any whose bytes don't hash to the name they were pinned by.
   on or off, and chooses whether empty plots clear the map.
 - **Models:** every level of detail a model pins, coarsest first, switching by geometric error as Studio does.
 - **Sky:** daylight at an hour in a kind of weather, with Studio's light and fog, or a flat colour.
-- **Arriving:** the camera starts at the scene's `arrive_at` spawn, at eye height when walking.
+- **Arriving:** the visitor starts at the scene's `arrive_at` spawn, facing its front: walking, at eye height on the
+  first surface below it, or flying or in airplane mode at its height. With no spawn, they arrive flying at the origin.
+- **Walking and flying:** Studio's controls and tuning (`src/visitor/`). W A S D move, Q and E go down and up, Shift
+  runs, Space jumps, a click takes the mouse to aim with and Esc lets it go; the wheel zooms, a finger looks round, two
+  pinch, and a thumb stick moves on a touch screen. Airplane mode looks straight down, as on a map. The visitor's Body
+  stands on the Site's ground and is stopped by every model and the map's blocks; it knows nothing of keys or
+  pointers, so a headset can move it later. `engine.visitor` switches between walking, flying and airplane mode.
 
 It renders as Studio did on three.js r147, so the two match: colours as written and light in r147's units. Retuning
 for physically based light is a later, deliberate step.
 
-Not yet: walking and flying (the dev page orbits for now), headsets, lit windows, rain and snow, scripts.
+Not yet: headsets, lit windows, rain and snow, scripts.
 
 ## Running it
 
@@ -32,8 +38,9 @@ npm test
 npm run check     # types
 ```
 
-The dev page takes `?experience=` (a folder under `examples/`), `?scene=`, and `?from=x,y,z&at=x,y,z` to put the
-camera somewhere for a screenshot.
+The dev page takes `?experience=` (a folder under `examples/`), `?scene=`, and `?from=x,y,z&at=x,y,z` to fly the
+camera somewhere, looking at a point, for a screenshot. Its buttons, or F and O as in Studio, switch between walking,
+flying and airplane mode.
 
 The ground's heights follow Studio's Site editor exactly: `tests/ground.test.ts` pins the Engine to the same numbers as
 Studio's `terrain.js` and its `SiteGroundTest`.
