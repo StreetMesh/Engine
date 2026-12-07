@@ -1,14 +1,11 @@
 // The dev page: opens an Experience from examples/ and lets you get about it as a visitor does, walking, flying or in
 // airplane mode. ?experience= names the folder under examples/ and ?scene= its scene; by default the Old Town Mall.
+// It adds no hints or notices: those are an Experience's to give, if it wants them, not the Engine's.
 import * as THREE from 'three'
 import { Engine, STILL, stickLean, type Locomotion } from '../src/index.ts'
 
-const NOTICE_SHOWN_MS = 2500
-const SAID: Record<Locomotion, string> = { walk: 'Walking', fly: 'Flying', airplane: 'Airplane mode: looking straight down · O to leave' }
-
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!
 const status = document.querySelector<HTMLElement>('#status')!
-const notice = document.querySelector<HTMLElement>('#notice')!
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-mode]')]
 const stick = document.querySelector<HTMLElement>('#stick')!
 const query = new URLSearchParams(location.search)
@@ -21,21 +18,12 @@ const fit = () => engine.resize(canvas.clientWidth, canvas.clientHeight)
 window.addEventListener('resize', fit)
 fit()
 
-let noticeTimer: ReturnType<typeof setTimeout> | undefined
-const tell = (words: string) => {
-    notice.textContent = words
-    clearTimeout(noticeTimer)
-    noticeTimer = setTimeout(() => (notice.textContent = ''), NOTICE_SHOWN_MS)
-}
 visitor.onLocomotion = (mode) => {
     for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode))
-    tell(SAID[mode])
 }
-visitor.controls.onSpeed = (speed) => tell(`Flying at ${Math.round(speed)} m/s`)
 
 try {
     await engine.open(`/examples/${experience}/`, scene)
-    status.textContent = ''
 } catch (failure) {
     status.textContent = failure instanceof Error ? failure.message : String(failure)
     throw failure
