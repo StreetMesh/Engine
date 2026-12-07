@@ -1,5 +1,6 @@
 // Every expected number here is what Studio's Site editor (resources/js/site/terrain.js) gives for the same ground and
 // plots, and what Studio's SiteGroundTest pins its own port to: the Engine's ground must stand where the editor's does.
+import { Ray, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { Ground, type Pad } from '../src/site/ground.ts'
 
@@ -30,5 +31,21 @@ describe('the ground', () => {
 
     it('is level at zero on flat ground', () => {
         expect(new Ground(null, 0, 0).heightAt(5, 5)).toBe(0)
+    })
+
+    // From Studio's terrain tests: a slope rising 1 m for every 10 m east, 2,000 m across with a sample every 10 m.
+    it('finds where a ray meets the ground, as the editor does', () => {
+        const flat = new Ground(null, 0, 0).raycast(new Ray(new Vector3(0, 10, 0), new Vector3(0, -1, 1).normalize()), 1000)!
+        expect(flat.z).toBeCloseTo(10, 9)
+        expect(flat.y).toBe(0)
+
+        const slopeSamples = 201
+        const slopeHeights = new Float32Array(slopeSamples * slopeSamples)
+        for (let row = 0; row < slopeSamples; row++) for (let column = 0; column < slopeSamples; column++) slopeHeights[row * slopeSamples + column] = column - 100
+        const slope = new Ground(slopeHeights, 2000, slopeSamples)
+        // The ray falls 1 m for each metre east; the ground rises 0.1 m: they meet where 100 − x = 0.1x.
+        const hit = slope.raycast(new Ray(new Vector3(0, 100, 0), new Vector3(1, -1, 0).normalize()), 5000)!
+        expect(Math.abs(hit.x - 100 / 1.1), `met at ${hit.x}`).toBeLessThan(0.02)
+        expect(slope.raycast(new Ray(new Vector3(0, 100, 0), new Vector3(0, 1, 0)), 5000)).toBeNull()
     })
 })

@@ -1,4 +1,8 @@
 export { Engine } from './engine.ts'
 export { PinnedFiles, PinnedFileMismatch, hashOf } from './assets.ts'
+export { Body, EYE_HEIGHT_M } from './visitor/body.ts'
+export { FlyControls, STILL, stickLean } from './visitor/fly-controls.ts'
+export { Obstacles, Solid } from './visitor/obstacles.ts'
+export { Visitor, type Locomotion } from './visitor/visitor.ts'
 export type * from './formats.ts'
 export type { Entity } from './world.ts'
