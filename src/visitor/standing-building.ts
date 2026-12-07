@@ -1,8 +1,10 @@
-// A model's triangles where it stands in the scene, and the solid the camera and walkers bump into, worked out from
-// them when first asked for and kept until the model moves or its triangles change, so one model arriving or moving
-// costs the others nothing. Ported from Studio's resources/js/site/standing-building.js, which names it for the
-// buildings on a site but stands props the same way; the Engine has no rain yet, so it keeps no roofs.
+// A model's triangles where it stands in the scene, and what's worked out from them: the solid the camera and walkers
+// bump into, and the roofs that keep the rain off its floors. Each is worked out when first asked for and kept until
+// the model moves or its triangles change, so one model arriving or moving costs the others nothing. Ported from
+// Studio's resources/js/site/standing-building.js, which names it for the buildings on a site but stands props the
+// same way.
 import type * as THREE from 'three'
+import type { RoofMap, RoofPatch } from '../weather/precipitation.ts'
 import { Solid } from './obstacles.ts'
 import type { WorldTriangle } from './triangles.ts'
 
@@ -10,6 +12,7 @@ type Corners = Pick<WorldTriangle, 'corners'>
 
 export class StandingBuilding {
     #solid: Solid | null = null
+    #roofs: { layout: string; patch: RoofPatch } | null = null
     readonly triangles: Corners[]
 
     // object: what stands the model in the scene; triangles: the model's own ({ corners }), in that object's frame.
@@ -32,5 +35,11 @@ export class StandingBuilding {
     get solid(): Solid {
         this.#solid ??= new Solid(this.triangles)
         return this.#solid
+    }
+
+    // The model's patch of roofs for this RoofMap, kept for any map with the same layout.
+    roofsOn(map: RoofMap): RoofPatch {
+        if (this.#roofs?.layout !== map.layout) this.#roofs = { layout: map.layout, patch: map.patchOf(this.triangles) }
+        return this.#roofs.patch
     }
 }

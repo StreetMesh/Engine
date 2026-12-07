@@ -1,7 +1,8 @@
 // The ground a Site stands on: its measured square, shaped by its pads, and level ground from there to the horizon,
-// with the map painted on it. Ported from Studio's resources/js/site/site-scenery.js, without the editor's planning
+// with the map painted on it and any snow lying over both. Ported from Studio's resources/js/site/site-scenery.js, without the editor's planning
 // grid; the sky and light are the Engine's (sky.ts), since a scene may have them with no Site at all.
 import * as THREE from 'three'
+import { snowOnGround, type Snowfall } from '../weather/snow-cover.ts'
 import type { Ground } from './ground.ts'
 
 const GROUND = 0x222725
@@ -14,8 +15,8 @@ export interface MapPaint {
 }
 
 // The measured square and the ground beyond it, as meshes sharing one material.
-export function groundMeshes(ground: Ground, map: MapPaint | null): THREE.Mesh[] {
-    const material = paintedGround(new THREE.MeshStandardMaterial({ color: GROUND, roughness: 1 }), map)
+export function groundMeshes(ground: Ground, map: MapPaint | null, snowfall: Snowfall): THREE.Mesh[] {
+    const material = paintedGround(snowOnGround(new THREE.MeshStandardMaterial({ color: GROUND, roughness: 1 }), snowfall), map)
     const mesh = (geometry: THREE.BufferGeometry) => {
         const part = new THREE.Mesh(geometry, material)
         part.receiveShadow = true
@@ -27,10 +28,14 @@ export function groundMeshes(ground: Ground, map: MapPaint | null): THREE.Mesh[]
     return ground.measured ? [mesh(landGeometry(ground)), beyond] : [beyond]
 }
 
-// Paints the map over the ground's own surface, so it follows the terrain and never fights it for depth.
+// Paints the map over the ground's own surface, so it follows the terrain and never fights it for depth, and under any
+// snow lying on it: the snow's hook runs first, and the map goes in straight after the ground's own colour, ahead of
+// the snow's.
 function paintedGround(material: THREE.MeshStandardMaterial, map: MapPaint | null): THREE.MeshStandardMaterial {
     if (!map) return material
-    material.onBeforeCompile = (shader) => {
+    const snow = material.onBeforeCompile.bind(material)
+    material.onBeforeCompile = (shader, renderer) => {
+        snow(shader, renderer)
         Object.assign(shader.uniforms, { uMap: { value: map.texture }, uMapSize: { value: map.size } })
         shader.vertexShader = 'varying vec3 vGroundWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n    vGroundWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;')
         shader.fragmentShader =

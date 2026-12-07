@@ -34,6 +34,16 @@ export class Sky {
         return this.light?.windows ?? 0
     }
 
+    // The light under a daylight sky, or null under a flat colour.
+    get atmosphere(): Atmosphere | null {
+        return this.light
+    }
+
+    // Lightens the light bouncing up from the ground towards a colour lying on it, such as snow, by a share of 0 to 1.
+    bounceOff(colour: THREE.Color, share: number): void {
+        if (this.light) this.hemisphere.groundColor.set(this.light.groundLight).lerp(colour, share)
+    }
+
     set(environment: EnvironmentComponent): void {
         if (environment.sky === 'color') {
             this.light = null
