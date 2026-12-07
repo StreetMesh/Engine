@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Pinned files are named by hash and kept out of git; scripts/collect-assets.ts copies them from a Studio.
+examples/*/assets/*
+!examples/*/assets/.gitkeep

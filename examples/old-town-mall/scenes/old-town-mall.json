@@ -1,0 +1,33 @@
+{
+  "format": "streetmesh-scene",
+  "version": 1,
+  "name": "Old Town Mall",
+  "arrive_at": "mall",
+  "entities": {
+    "winchester": {
+      "name": "Old Town Mall, Winchester",
+      "components": {
+        "site": { "asset": "old-town-mall", "terrain": true, "map": true, "empty_plots": "clear" }
+      }
+    },
+    "sky": {
+      "components": {
+        "environment": { "sky": "daylight", "hour": 16, "weather": "clear" }
+      }
+    },
+    "mall": {
+      "name": "North Loudoun Street, facing the courthouse",
+      "components": {
+        "transform": { "position": [11.4, 0.1, -36], "rotation": [0, 90, 0] },
+        "spawn": { "mode": "walk" }
+      }
+    },
+    "overlook": {
+      "name": "Above the mall",
+      "components": {
+        "transform": { "position": [-15, 30.2, -10], "rotation": [19, 107.5, 0] },
+        "spawn": { "mode": "fly" }
+      }
+    }
+  }
+}
