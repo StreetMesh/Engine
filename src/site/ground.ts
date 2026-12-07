@@ -3,11 +3,16 @@
 // level is its placement's height, which the Site file has already worked out, so the Engine never needs Studio's rules
 // for levelling a plot. The easing and the slopes are Studio's (resources/js/site/terrain.js), so the ground matches
 // what its Site editor shows: tests/ground.test.ts pins both to the same numbers.
+import * as THREE from 'three'
 
 // How far in from the edges of the measured ground it eases to the level beyond.
 const EDGE_EASING_M = 400
 // How far a pad's sides slope back to the ground around it.
 export const PAD_SLOPE_M = 12
+// Looking for where a ray meets the ground, it steps a share of its height above it, between these.
+const SHORTEST_STEP_M = 0.25
+const LONGEST_STEP_M = 50
+const STEP_SHARE = 0.4
 
 export interface Pad {
     x: number
@@ -23,6 +28,8 @@ export class Ground {
     readonly spacing: number
     // The level the measured ground eases to, and keeps beyond its square.
     readonly beyond: number
+    // The highest the ground reaches, measured or cut, past which a ray going up can't meet it.
+    readonly highest: number
     private readonly pads: (Pad & { reach: number })[]
 
     // heights: samples × samples, row by row from the north-west corner; size: metres across; null heights is flat.
@@ -35,6 +42,7 @@ export class Ground {
         this.spacing = samples > 1 ? size / (samples - 1) : 0
         this.beyond = heights ? edgeLevel(heights, samples) : 0
         this.pads = pads.map((pad) => ({ ...pad, reach: Math.hypot(pad.width, pad.depth) / 2 + PAD_SLOPE_M }))
+        this.highest = Math.max(heights ? Math.max(this.beyond, highestOf(heights)) : 0, ...pads.map((pad) => pad.level))
     }
 
     get measured(): boolean {
@@ -64,6 +72,40 @@ export class Ground {
             height = natural + (pad.level - natural) * weight
         }
         return height
+    }
+
+    // Where a ray first meets the ground, or null if it never does before `far`. Ported from Studio's Terrain.raycast.
+    raycast(ray: THREE.Ray, far: number): THREE.Vector3 | null {
+        if (ray.direction.y >= 0 && ray.origin.y > this.highest) return null
+        // Flat ground with every pad at its level is one plane.
+        if (!this.measured && this.pads.every((pad) => pad.level === 0)) return ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), new THREE.Vector3())
+
+        const point = new THREE.Vector3()
+        let near = 0
+        let above = ray.origin.y - this.heightAt(ray.origin.x, ray.origin.z)
+        if (above <= 0) return ray.origin.clone()
+        while (near < far) {
+            const next = Math.min(far, near + clamp(above * STEP_SHARE, SHORTEST_STEP_M, LONGEST_STEP_M))
+            ray.at(next, point)
+            const nextAbove = point.y - this.heightAt(point.x, point.z)
+            if (nextAbove <= 0) return this.homeIn(ray, near, next)
+            if (ray.direction.y >= 0 && point.y > this.highest) return null
+            near = next
+            above = nextAbove
+        }
+        return null
+    }
+
+    // Halves the stretch of ray the ground crosses until the crossing is found to a centimetre.
+    private homeIn(ray: THREE.Ray, above: number, below: number): THREE.Vector3 {
+        const point = new THREE.Vector3()
+        while (below - above > 0.01) {
+            const middle = (above + below) / 2
+            ray.at(middle, point)
+            if (point.y > this.heightAt(point.x, point.z)) above = middle
+            else below = middle
+        }
+        return ray.at(below, point)
     }
 
     // The measured height at a point from the north-west corner, blended from the four samples around it.
@@ -102,6 +144,12 @@ function edgeLevel(heights: Float32Array, samples: number): number {
         sum += heights[index]! + heights[last * samples + index]! + heights[index * samples]! + heights[index * samples + last]!
     }
     return sum / (samples * 4)
+}
+
+function highestOf(heights: Float32Array): number {
+    let highest = -Infinity
+    for (const height of heights) highest = Math.max(highest, height)
+    return highest
 }
 
 function smoothstep(t: number): number {

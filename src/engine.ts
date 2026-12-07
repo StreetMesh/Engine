@@ -13,17 +13,18 @@ import { loadModel, showLevels } from './models.ts'
 import { standSite } from './site/site.ts'
 import { HORIZON_M } from './site/scenery.ts'
 import { Sky } from './sky.ts'
+import { Visitor } from './visitor/visitor.ts'
 import { applyTransform, createWorld, type Entity } from './world.ts'
 
 THREE.ColorManagement.enabled = false
-
-const EYE_HEIGHT_M = 1.6
 
 export class Engine {
     readonly renderer: THREE.WebGLRenderer
     readonly scene = new THREE.Scene()
     readonly camera = new THREE.PerspectiveCamera(55, 1, 0.1, HORIZON_M)
     readonly world: World<Entity> = createWorld()
+    // Whoever the camera is: where they arrive and how they get about.
+    readonly visitor: Visitor
     private readonly sky = new Sky(this.scene)
     private files: PinnedFiles | null = null
     private readonly onFrame = new Set<(seconds: number) => void>()
@@ -35,6 +36,7 @@ export class Engine {
         this.renderer.shadowMap.enabled = true
         this.renderer.shadowMap.type = THREE.PCFShadowMap
         this.renderer.shadowMap.autoUpdate = false
+        this.visitor = new Visitor(this.camera, canvas, this.world)
     }
 
     // Opens a scene: root is the Experience's address, where assets.lock.json and assets/ sit; scene is its path there.
@@ -50,15 +52,18 @@ export class Engine {
         for (const entity of entities.filter((each) => each.site)) {
             this.sky.fit(await standSite(entity, this.world, this.files, this.renderer.capabilities.maxTextureSize))
         }
-        this.arriveAt(entities.find((entity) => entity.id === file.arrive_at))
+        this.visitor.standOnSite()
+        const spawn = entities.find((entity) => entity.id === file.arrive_at)
+        this.visitor.arrive(spawn?.object3d ?? null, spawn?.spawn?.mode)
         this.reshadow()
 
-        // Models stream in after the scene opens; each one that arrives changes the shadows, and its windows take the
-        // light as it is.
+        // Models stream in after the scene opens; each one that arrives changes the shadows and what the visitor bumps into,
+        // and its windows take the light as it is.
         for (const entity of this.world.with('model', 'asset', 'object3d')) {
             const arrived = () => {
                 lightWindows(entity.windowGlass ?? [], this.sky.windows)
                 this.reshadow()
+                this.visitor.modelsChanged()
             }
             loadModel(entity, this.files, arrived).catch((failure) => console.error(`${entity.id} didn't load`, failure))
         }
@@ -81,6 +86,7 @@ export class Engine {
         this.renderer.setAnimationLoop((time) => {
             timer.update(time)
             const seconds = Math.min(timer.getDelta(), 0.1)
+            this.visitor.update(seconds)
             for (const step of this.onFrame) step(seconds)
             if (showLevels(this.world, this.camera, pixelAngle(this.camera, this.renderer))) this.reshadow()
             this.renderer.render(this.scene, this.camera)
@@ -119,24 +125,5 @@ export class Engine {
             return entity
         }
         return Object.keys(scene.entities).map(add)
-    }
-
-    // Puts the camera where a visitor arrives, facing the spawn's front (+z, turned by its rotation). Walking, they
-    // stand at eye height on the first surface below it; flying, they hold its height. With no spawn, they arrive at
-    // the origin, flying.
-    private arriveAt(spawn: Entity | undefined): void {
-        const place = spawn?.object3d ?? new THREE.Object3D()
-        place.updateMatrixWorld(true)
-        place.getWorldPosition(this.camera.position)
-        // A camera looks along its −z, so it turns half round to face the spawn's front.
-        place.getWorldQuaternion(this.camera.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI))
-        if (spawn?.spawn?.mode === 'walk') this.camera.position.y = this.surfaceBelow(this.camera.position) + EYE_HEIGHT_M
-    }
-
-    private surfaceBelow(point: THREE.Vector3): number {
-        this.scene.updateMatrixWorld(true)
-        const down = new THREE.Raycaster(point.clone().setY(point.y + 1), new THREE.Vector3(0, -1, 0))
-        const [hit] = down.intersectObjects(this.scene.children, true)
-        return hit?.point.y ?? point.y
     }
 }
