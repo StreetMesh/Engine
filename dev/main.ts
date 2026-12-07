@@ -35,6 +35,13 @@ if (off.length) visitor.allow(Object.fromEntries(off.map((name) => [name, false]
 engine.start()
 Object.assign(window, { engine })
 
+// ?vr stands you in the scene in a headset at a tap or a click on the view: a browser opens one only in answer to
+// one. The wrist look is logged, for checking it in a headset's browser from its remote console.
+if (query.has('vr')) {
+    canvas.addEventListener('click', () => void engine.enterHeadset())
+    visitor.onWristLook = () => console.info('Wrist look')
+}
+
 // As in Studio, F switches between walking and flying, and O goes in and out of airplane mode. An Experience switches
 // these, and any other ability, on or off with engine.visitor.allow(); the dev page leaves them all on.
 window.addEventListener('keydown', (event) => {

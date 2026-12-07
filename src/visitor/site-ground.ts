@@ -29,6 +29,14 @@ export class SiteGround {
         return spot.applyMatrix4(this.toScene).y
     }
 
+    // Which way the ground faces under a spot, from its slope between neighbours this far either side, as Studio's
+    // terrain.js has it: what a headset's teleport can land on.
+    normalAt(x: number, z: number, step = 0.5): THREE.Vector3 {
+        const eastward = this.heightAt(x + step, z) - this.heightAt(x - step, z)
+        const southward = this.heightAt(x, z + step) - this.heightAt(x, z - step)
+        return new THREE.Vector3(-eastward, 2 * step, -southward).normalize()
+    }
+
     // Where a ray first meets the ground, or null if it never does before `far`.
     raycast(ray: THREE.Ray, far: number): THREE.Vector3 | null {
         const hit = this.ground.raycast(ray.clone().applyMatrix4(this.toSite), far / this.scale)

@@ -41,6 +41,20 @@ export class Obstacles {
         }
     }
 
+    // How far along a level ray the first face it meets is, or null if none is within `far`: a wall in the way of a
+    // headset's step.
+    firstAlong(ray: THREE.Ray, far: number): number | null {
+        const middle = ray.at(far / 2, new THREE.Vector3())
+        const hit = new THREE.Vector3()
+        let nearest: number | null = null
+        for (const { a, b, c } of this.near(middle.x, middle.z, far / 2)) {
+            if (!ray.intersectTriangle(a, b, c, false, hit)) continue
+            const distance = hit.distanceTo(ray.origin)
+            if (distance <= far && (nearest === null || distance < nearest)) nearest = distance
+        }
+        return nearest
+    }
+
     // The highest floor under a spot that's no higher than `highest`, or null over open ground.
     floorBelow(x: number, z: number, highest: number): number | null {
         const spot = new THREE.Vector3(x, 0, z)

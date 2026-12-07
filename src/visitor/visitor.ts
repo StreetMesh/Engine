@@ -2,12 +2,15 @@
 // airplane mode, and get about with FlyControls, standing on the Site's ground and stopped by every model in the scene
 // and the map's blocks. Switching between walking, flying and airplane mode follows Studio's Site editor
 // (resources/js/site/site-editor.js), less its planning tools: the Engine only plays, so it's always in play mode.
+// In a headset they get about with the Headset instead, on the same ground and among the same models: walking, their
+// feet on what's under them, or flying, holding the height they were at.
 import type { World } from 'miniplex'
 import * as THREE from 'three'
 import type { SpawnComponent } from '../formats.ts'
+import { EVERY_HEADSET_ABILITY, Headset, type HeadsetAbilities, type HeadsetWorld } from '../headset/headset.ts'
 import { HORIZON_M } from '../site/scenery.ts'
 import type { Entity } from '../world.ts'
-import type { Body } from './body.ts'
+import { EYE_HEIGHT_M, type Body } from './body.ts'
 import { type Abilities, FlyControls } from './fly-controls.ts'
 import { Obstacles } from './obstacles.ts'
 import { SiteGround } from './site-ground.ts'
@@ -16,9 +19,12 @@ import { worldTriangles, type WorldTriangle } from './triangles.ts'
 
 export type Locomotion = SpawnComponent['mode']
 
-// Everything an Experience may switch on or off for its visitors as it runs: each way of getting about, and each
-// ability the controls have (fly-controls.ts). All are on until the Experience says otherwise.
-export type Allowance = Abilities & Record<Locomotion, boolean>
+// Everything an Experience may switch on or off for its visitors as it runs: each way of getting about, each ability
+// the controls have (fly-controls.ts) and each the headset has (headset/headset.ts). All are on until the Experience
+// says otherwise.
+export type Allowance = Abilities & HeadsetAbilities & Record<Locomotion, boolean>
+
+const HEADSET_ABILITIES = Object.keys(EVERY_HEADSET_ABILITY) as (keyof HeadsetAbilities)[]
 
 // Where a visitor goes when the way they're getting about is switched off: the first of these still allowed.
 const FALLBACK: Locomotion[] = ['walk', 'fly', 'airplane']
@@ -30,6 +36,9 @@ const LOWEST_AIRPLANE_M = 40
 const HIGHEST_AIRPLANE_M = 1500
 // Models arrive a level of detail at a time; what the visitor bumps into is measured again once they settle.
 const OBSTACLES_SETTLE_MS = 400
+// How far a teleport aimed at 45° carries in a headset: across a street and a building or two, as in Studio's Site
+// editor.
+const HEADSET_REACH_M = 40
 // A spawn faces its front, +z, as every entity does.
 const FRONT = new THREE.Vector3(0, 0, 1)
 
@@ -41,8 +50,13 @@ interface Measured {
 
 export class Visitor {
     readonly controls: FlyControls
+    // Moving about in a headset, once the Experience enters one (Engine.enterHeadset).
+    readonly headset: Headset
     // Told each time the way of getting about changes, or is chosen again.
     onLocomotion: (mode: Locomotion) => void = () => {}
+    // Told when the visitor, in a headset, looks at the back of a wrist as at a watch: an Experience may open a menu
+    // of its own, say. The Engine opens nothing.
+    onWristLook: () => void = () => {}
     private readonly modes: Record<Locomotion, boolean> = { walk: true, fly: true, airplane: true }
     private ground = new SiteGround()
     private readonly raycaster = new THREE.Raycaster()
@@ -50,15 +64,18 @@ export class Visitor {
     private readonly measured = new WeakMap<THREE.Object3D, Measured>()
     private remeasuring: ReturnType<typeof setTimeout> | undefined
 
-    // element: what the pointer looks around and moves on, which is the Engine's canvas.
+    // The pointer looks around and moves on the renderer's canvas; a headset shows the scene through the renderer, and
+    // draws its hands and arcs in the scene.
     constructor(
         readonly camera: THREE.PerspectiveCamera,
-        element: HTMLElement,
+        renderer: THREE.WebGLRenderer,
         private readonly world: World<Entity>,
+        scene: THREE.Scene,
     ) {
-        this.controls = new FlyControls(camera, element, { spotAlong: (ray) => this.spotAlong(ray) })
+        this.controls = new FlyControls(camera, renderer.domElement, { spotAlong: (ray) => this.spotAlong(ray) })
         this.controls.dragToLook = true
         this.controls.body.groundAt = (x, z) => this.ground.heightAt(x, z)
+        this.headset = new Headset({ renderer, scene, camera, world: this.headsetWorld() })
     }
 
     // What the visitor is, solid: a headset's locomotion moves this same body.
@@ -71,7 +88,7 @@ export class Visitor {
     }
 
     get allowed(): Readonly<Allowance> {
-        return { ...this.modes, ...this.controls.abilities }
+        return { ...this.modes, ...this.controls.abilities, ...this.headset.abilities }
     }
 
     // Switches ways of getting about and abilities on or off, such as { airplane: false, zoom: false }. A visitor whose
@@ -82,7 +99,9 @@ export class Visitor {
         const modes = { ...this.modes, ...Object.fromEntries(Object.entries({ walk, fly, airplane }).filter(([, on]) => on !== undefined)) }
         if (!FALLBACK.some((mode) => modes[mode])) throw new Error('A visitor needs at least one way of getting about: walk, fly or airplane.')
         Object.assign(this.modes, modes)
-        this.controls.allow(abilities)
+        const inHeadset = (name: string) => (HEADSET_ABILITIES as string[]).includes(name)
+        this.headset.allow(Object.fromEntries(Object.entries(abilities).filter(([name]) => inHeadset(name))))
+        this.controls.allow(Object.fromEntries(Object.entries(abilities).filter(([name]) => !inHeadset(name))))
         if (!this.modes[this.locomotion]) this.use(FALLBACK.find((mode) => this.modes[mode])!)
     }
 
@@ -118,6 +137,7 @@ export class Visitor {
             this.controls.yaw = yaw
             this.controls.applyLook()
         }
+        this.headset.placeAgain()
         this.onLocomotion(mode)
     }
 
@@ -127,6 +147,7 @@ export class Visitor {
         this.controls.walking = false
         this.camera.position.copy(from)
         if (at) this.controls.lookAt(at)
+        this.headset.placeAgain()
         this.onLocomotion('fly')
     }
 
@@ -158,8 +179,10 @@ export class Visitor {
     private toggleWalking(): void {
         if (this.controls.airplane) this.leaveAirplane()
         this.controls.walking = !this.controls.walking
-        // A walker lands at once on what's under them, and looks ahead rather than down at it.
-        if (this.controls.walking) {
+        // A walker lands at once on what's under them, and looks ahead rather than down at it; in a headset, the
+        // head does its own looking.
+        if (this.controls.walking && this.headset.presenting) this.headset.land()
+        else if (this.controls.walking) {
             this.body.land(this.camera.position)
             this.controls.levelOut()
         }
@@ -185,7 +208,35 @@ export class Visitor {
     }
 
     update(seconds: number): void {
-        this.controls.update(seconds)
+        if (this.headset.presenting) this.headset.update(performance.now())
+        else this.controls.update(seconds)
+    }
+
+    // What the headset stands the visitor in: where they are now, the Site's ground, and the models and the map's
+    // blocks, both to land on and, through the body, to step on and be stopped by. Entering, they keep their place and
+    // heading, the floor of the room under their eyes: on the ground if walking, in the air if flying.
+    private headsetWorld(): HeadsetWorld {
+        return {
+            start: () => {
+                const { x, y, z } = this.camera.position
+                return { x, y: y - EYE_HEIGHT_M, z, heading: this.controls.yaw }
+            },
+            ground: {
+                heightAt: (x, z) => this.ground.heightAt(x, z),
+                normalAt: (x, z) => this.ground.normalAt(x, z),
+            },
+            landing: () => this.shownModels().map((object) => ({ object, bounds: new THREE.Box3().setFromObject(object) })),
+            reach: () => HEADSET_REACH_M,
+            body: this.body,
+            walking: () => this.controls.walking,
+            onStart: () => {
+                if (this.controls.mouseLooking()) document.exitPointerLock()
+                this.controls.enabled = false
+                this.controls.held.clear()
+            },
+            onEnd: () => (this.controls.enabled = true),
+            onWristLook: () => this.onWristLook(),
+        }
     }
 
     private leaveAirplane(): void {
