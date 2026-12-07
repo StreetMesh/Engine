@@ -1,0 +1,14 @@
+{
+  "format": "streetmesh-assets-lock",
+  "version": 1,
+  "assets": {
+    "old-town-mall": {
+      "type": "site",
+      "title": "Old Town Mall — Loudoun & Boscawen",
+      "source": { "studio": "https://studio.streetmesh.test", "id": "01m77zab9bfycb3fymszg61s8s", "version": 1 },
+      "files": [
+        { "sha256": "9776c9a3f73aa01880762e9392aac691c00907a39ecee9431b3be259464130e5", "bytes": 71428 }
+      ]
+    }
+  }
+}

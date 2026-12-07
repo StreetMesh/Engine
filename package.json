@@ -1,0 +1,25 @@
+{
+    "name": "@streetmesh/engine",
+    "version": "0.1.0",
+    "private": true,
+    "description": "The StreetMesh Engine: plays Experiences in a browser or a headset, on three.js.",
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "scripts": {
+        "dev": "vite dev",
+        "test": "vitest run",
+        "check": "tsc --noEmit"
+    },
+    "dependencies": {
+        "miniplex": "2.0.0",
+        "three": "0.185.0"
+    },
+    "devDependencies": {
+        "@types/three": "0.185.0",
+        "typescript": "7.0.2",
+        "vite": "8.4.1",
+        "vitest": "5.1.2"
+    }
+}
