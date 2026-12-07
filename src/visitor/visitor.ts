@@ -8,13 +8,20 @@ import type { SpawnComponent } from '../formats.ts'
 import { HORIZON_M } from '../site/scenery.ts'
 import type { Entity } from '../world.ts'
 import type { Body } from './body.ts'
-import { FlyControls } from './fly-controls.ts'
+import { type Abilities, FlyControls } from './fly-controls.ts'
 import { Obstacles } from './obstacles.ts'
 import { SiteGround } from './site-ground.ts'
 import { StandingBuilding } from './standing-building.ts'
 import { worldTriangles, type WorldTriangle } from './triangles.ts'
 
 export type Locomotion = SpawnComponent['mode']
+
+// Everything an Experience may switch on or off for its visitors as it runs: each way of getting about, and each
+// ability the controls have (fly-controls.ts). All are on until the Experience says otherwise.
+export type Allowance = Abilities & Record<Locomotion, boolean>
+
+// Where a visitor goes when the way they're getting about is switched off: the first of these still allowed.
+const FALLBACK: Locomotion[] = ['walk', 'fly', 'airplane']
 
 // The farthest ahead the camera looks for ground to rise over; past it, it rises over where it is.
 const FARTHEST_PIVOT_M = 1000
@@ -36,6 +43,7 @@ export class Visitor {
     readonly controls: FlyControls
     // Told each time the way of getting about changes, or is chosen again.
     onLocomotion: (mode: Locomotion) => void = () => {}
+    private readonly modes: Record<Locomotion, boolean> = { walk: true, fly: true, airplane: true }
     private ground = new SiteGround()
     private readonly raycaster = new THREE.Raycaster()
     // By the model or blocks measured: a finer level arriving is a new model to measure.
@@ -60,6 +68,22 @@ export class Visitor {
 
     get locomotion(): Locomotion {
         return this.controls.airplane ? 'airplane' : this.controls.walking ? 'walk' : 'fly'
+    }
+
+    get allowed(): Readonly<Allowance> {
+        return { ...this.modes, ...this.controls.abilities }
+    }
+
+    // Switches ways of getting about and abilities on or off, such as { airplane: false, zoom: false }. A visitor whose
+    // way of getting about is switched off moves to the first still allowed of walking, flying and airplane mode. At
+    // least one must stay allowed.
+    allow(changes: Partial<Allowance>): void {
+        const { walk, fly, airplane, ...abilities } = changes
+        const modes = { ...this.modes, ...Object.fromEntries(Object.entries({ walk, fly, airplane }).filter(([, on]) => on !== undefined)) }
+        if (!FALLBACK.some((mode) => modes[mode])) throw new Error('A visitor needs at least one way of getting about: walk, fly or airplane.')
+        Object.assign(this.modes, modes)
+        this.controls.allow(abilities)
+        if (!this.modes[this.locomotion]) this.use(FALLBACK.find((mode) => this.modes[mode])!)
     }
 
     // Stands on the scene's Site, the first if there are several, and bumps into its map's blocks at once.
@@ -106,23 +130,32 @@ export class Visitor {
         this.onLocomotion('fly')
     }
 
-    use(mode: Locomotion): void {
+    // Changes how the visitor gets about, unless that way is switched off; says whether it did.
+    use(mode: Locomotion): boolean {
+        if (!this.modes[mode]) return false
         if (mode === 'airplane') {
-            if (!this.controls.airplane) this.toggleAirplane()
-            return
+            if (!this.controls.airplane) this.riseIntoAirplane()
+            return true
         }
         if (this.controls.airplane) this.leaveAirplane()
         if ((mode === 'walk') !== this.controls.walking) this.toggleWalking()
         else this.onLocomotion(this.locomotion)
+        return true
     }
 
-    // Flying to walking and back; out of airplane mode, back to flying.
-    switchFlyingAndWalking(): void {
-        this.use(this.locomotion === 'fly' ? 'walk' : 'fly')
+    // Flying to walking and back; out of airplane mode, back to flying, or walking where flying is switched off.
+    switchFlyingAndWalking(): boolean {
+        return this.use(this.locomotion === 'fly' ? 'walk' : 'fly')
+    }
+
+    // Into airplane mode, or out of it to flying, or walking where flying is switched off.
+    toggleAirplane(): boolean {
+        if (!this.controls.airplane) return this.use('airplane')
+        return this.use(this.modes.fly ? 'fly' : 'walk')
     }
 
     // Walking keeps to the ground and the floors of buildings; flying goes anywhere outside them.
-    toggleWalking(): void {
+    private toggleWalking(): void {
         if (this.controls.airplane) this.leaveAirplane()
         this.controls.walking = !this.controls.walking
         // A walker lands at once on what's under them, and looks ahead rather than down at it.
@@ -134,12 +167,7 @@ export class Visitor {
     }
 
     // Airplane mode rises over whatever is in the middle of the view, as high as it was away, to look straight down.
-    toggleAirplane(): void {
-        if (this.controls.airplane) {
-            this.leaveAirplane()
-            this.onLocomotion(this.locomotion)
-            return
-        }
+    private riseIntoAirplane(): void {
         if (this.controls.walking) this.toggleWalking()
         const { position } = this.camera
         const ahead = this.camera.getWorldDirection(new THREE.Vector3())

@@ -2,11 +2,10 @@
 // airplane mode. ?experience= names the folder under examples/ and ?scene= its scene; by default the Old Town Mall.
 // It adds no hints or notices: those are an Experience's to give, if it wants them, not the Engine's.
 import * as THREE from 'three'
-import { Engine, STILL, stickLean, type Locomotion } from '../src/index.ts'
+import { Engine, STILL, stickLean } from '../src/index.ts'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!
 const status = document.querySelector<HTMLElement>('#status')!
-const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-mode]')]
 const stick = document.querySelector<HTMLElement>('#stick')!
 const query = new URLSearchParams(location.search)
 const experience = query.get('experience') ?? 'old-town-mall'
@@ -18,9 +17,6 @@ const fit = () => engine.resize(canvas.clientWidth, canvas.clientHeight)
 window.addEventListener('resize', fit)
 fit()
 
-visitor.onLocomotion = (mode) => {
-    for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode))
-}
 
 try {
     await engine.open(`/examples/${experience}/`, scene)
@@ -33,17 +29,14 @@ try {
 const vector = (value: string | null) => (value ? new THREE.Vector3(...value.split(',').map(Number)) : null)
 const [from, at] = [vector(query.get('from')), vector(query.get('at'))]
 if (from || at) visitor.lookFrom(from ?? engine.camera.position.clone(), at)
+// ?off=airplane,zoom switches ways of getting about or abilities off, as an Experience can (Visitor.allow).
+const off = query.get('off')?.split(',').filter(Boolean) ?? []
+if (off.length) visitor.allow(Object.fromEntries(off.map((name) => [name, false])))
 engine.start()
 Object.assign(window, { engine })
 
-// Walk, fly and airplane, by button or, as in Studio, F between walking and flying and O in and out of airplane mode.
-for (const button of modeButtons) {
-    button.addEventListener('click', () => {
-        visitor.use(button.dataset.mode as Locomotion)
-        // Space and the arrows go back to moving, rather than pressing the button again.
-        button.blur()
-    })
-}
+// As in Studio, F switches between walking and flying, and O goes in and out of airplane mode. An Experience switches
+// these, and any other ability, on or off with engine.visitor.allow(); the dev page leaves them all on.
 window.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return
     if (event.code === 'KeyF') visitor.switchFlyingAndWalking()

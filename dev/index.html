@@ -10,9 +10,6 @@
             .pill { position: fixed; padding: 4px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.85); color: #111; }
             .pill:empty { display: none; }
             #status { left: 12px; bottom: 12px; }
-            #modes { position: fixed; right: 12px; top: 12px; display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: rgb(255 255 255 / 0.85); }
-            #modes button { padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: #111; font: inherit; cursor: pointer; }
-            #modes button[aria-pressed='true'] { background: rgb(0 0 0 / 0.12); }
             #stick { position: fixed; left: 24px; bottom: 56px; width: 120px; height: 120px; border-radius: 50%; background: rgb(255 255 255 / 0.25); border: 2px solid rgb(255 255 255 / 0.6); touch-action: none; display: none; }
             @media (pointer: coarse) {
                 #stick { display: block; }
@@ -21,11 +18,6 @@
     </head>
     <body>
         <canvas id="view"></canvas>
-        <div id="modes" role="group" aria-label="How to get about">
-            <button type="button" data-mode="walk" aria-pressed="false">Walk</button>
-            <button type="button" data-mode="fly" aria-pressed="false">Fly</button>
-            <button type="button" data-mode="airplane" aria-pressed="false">Airplane</button>
-        </div>
         <div id="stick" aria-hidden="true"></div>
         <div id="status" class="pill" role="alert"></div>
         <script type="module" src="./main.ts"></script>

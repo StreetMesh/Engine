@@ -3,12 +3,12 @@
 // FlyControls it needs, and hands it plain objects for events.
 import { PerspectiveCamera, Ray, Raycaster, Vector3 } from 'three'
 import { expect, it } from 'vitest'
-import { type Direction, FlyControls, flightStep, meetLevel, nextSpeed, pullStep, stickLean, stickPace, walkingStep, zoomStep } from '../src/visitor/fly-controls.ts'
+import { type Direction, EVERY_ABILITY, FlyControls, flightStep, meetLevel, nextSpeed, pullStep, stickLean, stickPace, walkingStep, zoomStep } from '../src/visitor/fly-controls.ts'
 
 const close = (vector: Vector3, [x, y, z]: [number, number, number]) => Math.abs(vector.x - x) < 1e-9 && Math.abs(vector.y - y) < 1e-9 && Math.abs(vector.z - z) < 1e-9
 
 // FlyControls without its constructor, which listens on the window: only the fields given.
-const controlsWith = (fields: Record<string, unknown>) => Object.assign(Object.create(FlyControls.prototype) as FlyControls, fields)
+const controlsWith = (fields: Record<string, unknown>) => Object.assign(Object.create(FlyControls.prototype) as FlyControls, { abilities: { ...EVERY_ABILITY } }, fields)
 const pointer = (event: object) => event as PointerEvent
 const key = (code: string) => ({ code, target: null, preventDefault() {} }) as unknown as KeyboardEvent
 const levelBody = { groundAt: () => 0, move: (position: Vector3, step: Vector3) => position.add(step) }

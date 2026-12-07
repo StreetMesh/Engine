@@ -167,6 +167,26 @@ interface Point {
 
 type Listener = [EventTarget, string, (event: Event) => void, AddEventListenerOptions?]
 
+// What a visitor may do, each switched on or off by the Experience as it runs. All are on until it says otherwise.
+export interface Abilities {
+    // W A S D, the arrows, Q and E, and the thumb stick.
+    move: boolean
+    // Turning the view: the mouse, a finger, or the arrows that turn a walker or airplane mode.
+    look: boolean
+    // Space, walking.
+    jump: boolean
+    // Shift, faster.
+    run: boolean
+    // The wheel and a two-finger pinch, towards what's in the middle of the view.
+    zoom: boolean
+    // Dragging with the wheel held down, pulling the world along.
+    pull: boolean
+    // Shift and the wheel, flying faster or slower.
+    changeSpeed: boolean
+}
+
+export const EVERY_ABILITY: Readonly<Abilities> = Object.freeze({ move: true, look: true, jump: true, run: true, zoom: true, pull: true, changeSpeed: true })
+
 export interface FlyControlsOptions {
     onSpeed?: (speed: number) => void
     // The nearest thing a ray meets, or null for open sky.
@@ -197,6 +217,7 @@ export class FlyControls {
     // Whether the browser has refused to let the mouse be taken, as one may in a frame or without the focus.
     mouseRefused = false
     enabled = true
+    abilities: Abilities = { ...EVERY_ABILITY }
     walking = false
     airplane = false
     body = new Body()
@@ -229,6 +250,25 @@ export class FlyControls {
         for (const [target, type, listener, options] of this.listeners) target.addEventListener(type, listener, options)
     }
 
+    // Switches abilities on or off, letting go at once of whatever one switched off was doing.
+    allow(changes: Partial<Abilities>): void {
+        Object.assign(this.abilities, changes)
+        const { move, look, run, zoom, pull } = this.abilities
+        if (!move) {
+            for (const direction of Object.values(KEYS)) this.held.delete(direction)
+            this.stick = STILL
+        }
+        if (!run) this.held.delete('fast')
+        if (!look) {
+            this.held.delete('turnLeft')
+            this.held.delete('turnRight')
+            this.lookingWith = null
+            if (this.mouseLooking()) document.exitPointerLock()
+        }
+        if (!zoom) [this.zooming, this.pinching] = [0, null]
+        if (!pull) this.grabbing = null
+    }
+
     dispose(): void {
         for (const [target, type, listener, options] of this.listeners) target.removeEventListener(type, listener, options)
     }
@@ -256,9 +296,10 @@ export class FlyControls {
 
     press(event: KeyboardEvent): void {
         if (isTyping(event) || event.metaKey || event.ctrlKey) return
-        if (event.shiftKey) this.held.add('fast')
-        const direction = (this.turnsWithArrows() && TURNING_KEYS[event.code]) || KEYS[event.code]
-        if (!direction) return
+        if (event.shiftKey && this.abilities.run) this.held.add('fast')
+        const turning = this.turnsWithArrows() ? TURNING_KEYS[event.code] : undefined
+        const direction = turning ?? KEYS[event.code]
+        if (!direction || !(turning ? this.abilities.look : this.abilities.move)) return
         this.held.add(direction)
         event.preventDefault()
     }
@@ -266,7 +307,7 @@ export class FlyControls {
     // Space, walking, jumps as it goes down, and the button with the focus is kept from it both ways. In a dialog, Space
     // is the dialog's.
     jump(event: KeyboardEvent): void {
-        if (event.code !== 'Space' || !this.walking || !this.enabled || isTyping(event) || inDialog(event)) return
+        if (event.code !== 'Space' || !this.walking || !this.enabled || !this.abilities.jump || isTyping(event) || inDialog(event)) return
         event.preventDefault()
         event.stopPropagation()
         if (event.type === 'keydown' && !event.repeat) this.body.jump()
@@ -283,17 +324,17 @@ export class FlyControls {
         if (!this.enabled) return
         if (this.dragToLook && event.pointerType === 'touch') this.fingers.set(event.pointerId, { x: event.clientX, y: event.clientY })
         if (this.fingers.size === 2) {
-            this.startPinching()
+            if (this.abilities.zoom) this.startPinching()
             return
         }
         if (this.lookingWith || this.grabbing) return
         if (this.dragToLook && event.pointerType === 'mouse' && event.button === LEFT_BUTTON) {
-            this.takeMouse()
+            if (this.abilities.look) this.takeMouse()
             return
         }
         const looks = event.button === RIGHT_BUTTON || (this.dragToLook && event.button === LEFT_BUTTON)
-        if (event.button === WHEEL_BUTTON) this.startGrabbing(event)
-        else if (looks) this.startLooking(event)
+        if (event.button === WHEEL_BUTTON && this.abilities.pull) this.startGrabbing(event)
+        else if (looks && this.abilities.look) this.startLooking(event)
     }
 
     pointerMove(event: PointerEvent): void {
@@ -303,7 +344,7 @@ export class FlyControls {
             return
         }
         if (this.aimsWith(event)) {
-            this.turnBy(event.movementX, event.movementY, LOOK_RATE)
+            if (this.abilities.look) this.turnBy(event.movementX, event.movementY, LOOK_RATE)
             return
         }
         if (this.lookingWith?.pointer === event.pointerId) this.look(event)
@@ -405,10 +446,10 @@ export class FlyControls {
         // Holding Shift turns a mouse's wheel sideways on some systems.
         const delta = event.deltaY || event.deltaX
         if (!event.shiftKey) {
-            this.zoomBy(delta)
+            if (this.abilities.zoom) this.zoomBy(delta)
             return
         }
-        if (this.walking) return
+        if (this.walking || !this.abilities.changeSpeed) return
         this.speed = nextSpeed(this.speed, delta)
         this.onSpeed(this.speed)
     }
@@ -425,10 +466,10 @@ export class FlyControls {
 
     // Over the ground, as if level, whichever way the camera looks; faster the higher it is, so the map pans at the
     // same pace on screen.
-    airplaneStep(seconds: number): Vector3 {
+    airplaneStep(seconds: number, stick: Lean = this.stick): Vector3 {
         const { x, y, z } = this.camera.position
         const height = y - this.body.groundAt(x, z)
-        return flightStep({ yaw: this.yaw, pitch: 0 }, this.held, this.speed * AIRPLANE_PACE * Math.max(1, height / AIRPLANE_SPEED_HEIGHT_M), seconds, this.stick)
+        return flightStep({ yaw: this.yaw, pitch: 0 }, this.held, this.speed * AIRPLANE_PACE * Math.max(1, height / AIRPLANE_SPEED_HEIGHT_M), seconds, stick)
     }
 
     // This frame's share of the zoom still to go, along the way the camera looks; walking, along the ground.
@@ -454,8 +495,9 @@ export class FlyControls {
 
     update(seconds: number): void {
         if (!this.enabled) return
-        if (this.turnsWithArrows()) this.turn(seconds)
-        const step = this.walking ? walkingStep(this, this.held, seconds, this.stick) : this.airplane ? this.airplaneStep(seconds) : flightStep(this, this.held, this.speed, seconds, this.stick)
+        if (this.turnsWithArrows() && this.abilities.look) this.turn(seconds)
+        const stick = this.abilities.move ? this.stick : STILL
+        const step = this.walking ? walkingStep(this, this.held, seconds, stick) : this.airplane ? this.airplaneStep(seconds, stick) : flightStep(this, this.held, this.speed, seconds, stick)
         step.add(this.zoomPiece(seconds))
         this.body.move(this.camera.position, step, seconds, this.walking)
     }
