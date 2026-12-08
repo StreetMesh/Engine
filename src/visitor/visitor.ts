@@ -1,9 +1,9 @@
 // The visitor: whoever the camera is in an Experience. They arrive where the scene's spawn says, walking, flying or in
-// airplane mode, and get about with FlyControls, standing on the Site's ground and stopped by every model in the scene
-// and the map's blocks. Switching between walking, flying and airplane mode follows Studio's Site editor
-// (resources/js/site/site-editor.js), less its planning tools: the Engine only plays, so it's always in play mode.
-// In a headset they get about with the Headset instead, on the same ground and among the same models: walking, their
-// feet on what's under them, or flying, holding the height they were at.
+// airplane mode, and get about with FlyControls, standing on the Site's ground and stopped by every model in the scene.
+// The map's blocks are scenery, as in Studio's Site editor. Switching between walking, flying and airplane mode follows
+// Studio's Site editor (resources/js/site/site-editor.js), less its planning tools: the Engine only plays, so it's
+// always in play mode. In a headset they get about with the Headset instead, on the same ground and among the same
+// models: walking, their feet on what's under them, or flying, holding the height they were at.
 import type { World } from 'miniplex'
 import * as THREE from 'three'
 import type { SpawnComponent } from '../formats.ts'
@@ -60,7 +60,7 @@ export class Visitor {
     private readonly modes: Record<Locomotion, boolean> = { walk: true, fly: true, airplane: true }
     private ground = new SiteGround()
     private readonly raycaster = new THREE.Raycaster()
-    // By the model or blocks measured: a finer level arriving is a new model to measure.
+    // By the model measured: a finer level arriving is a new model to measure.
     private readonly measured = new WeakMap<THREE.Object3D, Measured>()
     private remeasuring: ReturnType<typeof setTimeout> | undefined
 
@@ -105,7 +105,7 @@ export class Visitor {
         if (!this.modes[this.locomotion]) this.use(FALLBACK.find((mode) => this.modes[mode])!)
     }
 
-    // Stands on the scene's Site, the first if there are several, and bumps into its map's blocks at once.
+    // Stands on the scene's Site, the first if there are several.
     standOnSite(): void {
         const site = this.world.with('ground', 'object3d').first
         this.ground = site ? new SiteGround(site.ground, site.object3d) : new SiteGround()
@@ -212,8 +212,8 @@ export class Visitor {
         else this.controls.update(seconds)
     }
 
-    // What the headset stands the visitor in: where they are now, the Site's ground, and the models and the map's
-    // blocks, both to land on and, through the body, to step on and be stopped by. Entering, they keep their place and
+    // What the headset stands the visitor in: where they are now, the Site's ground, and the models, both to land on and,
+    // through the body, to step on and be stopped by. Entering, they keep their place and
     // heading, the floor of the room under their eyes: on the ground if walking, in the air if flying.
     private headsetWorld(): HeadsetWorld {
         return {
@@ -225,8 +225,6 @@ export class Visitor {
                 heightAt: (x, z) => this.ground.heightAt(x, z),
                 normalAt: (x, z) => this.ground.normalAt(x, z),
             },
-            // As in Studio's Site editor: the placed models, not the map's blocks, which are one mesh over the whole
-            // Site and would put every triangle of the town in every stretch of the arc.
             landing: () => this.shownModels().map((object) => ({ object, bounds: new THREE.Box3().setFromObject(object) })),
             reach: () => HEADSET_REACH_M,
             body: this.body,
@@ -245,7 +243,7 @@ export class Visitor {
         this.controls.setAirplane(false)
     }
 
-    // What the visitor bumps into: every model's finest level loaded so far where it stands, and the map's blocks.
+    // What the visitor bumps into: every model's finest level loaded so far where it stands.
     // Models are found by their model component, which they have from the start, since their levels come later.
     private remeasure(): void {
         const solids: StandingBuilding[] = []
@@ -253,7 +251,6 @@ export class Visitor {
             const finest = levels && levels.loaded.get(Math.min(...levels.loaded.keys()))
             if (finest) solids.push(this.standing(object3d, finest))
         }
-        for (const { object3d, blocks } of this.world.with('blocks', 'object3d')) solids.push(this.standing(object3d, blocks))
         this.body.obstacles = new Obstacles(solids.map((building) => building.solid))
     }
 
@@ -270,11 +267,10 @@ export class Visitor {
         return measured.standing
     }
 
-    // The nearest model, block or ground a ray meets, or null when it meets only open sky.
+    // The nearest model or ground a ray meets, or null when it meets only open sky.
     private spotAlong(ray: THREE.Ray): THREE.Vector3 | null {
         this.raycaster.ray.copy(ray)
-        const blocks = [...this.world.with('blocks')].map(({ blocks }) => blocks)
-        const [hit] = this.raycaster.intersectObjects([...this.shownModels(), ...blocks], true)
+        const [hit] = this.raycaster.intersectObjects(this.shownModels(), true)
         const ground = this.ground.raycast(ray, HORIZON_M)
         if (!hit) return ground
         return ground && ground.distanceTo(ray.origin) < hit.distance ? ground : hit.point

@@ -20,7 +20,7 @@ Engine refuses any whose bytes don't hash to the name they were pinned by.
 - **Walking and flying:** Studio's controls and tuning (`src/visitor/`). W A S D move, Q and E go down and up, Shift
   runs, Space jumps, a click takes the mouse to aim with and Esc lets it go; the wheel zooms, a finger looks round, two
   pinch, and a thumb stick moves on a touch screen. Airplane mode looks straight down, as on a map. The visitor's Body
-  stands on the Site's ground and is stopped by every model and the map's blocks; it knows nothing of keys or
+  stands on the Site's ground and is stopped by every placed model (the map's blocks are scenery, as in Studio); it knows nothing of keys or
   pointers, so a headset can move it too. `engine.visitor` switches between walking, flying and airplane mode.
 - **Headsets:** Studio's headset layer (`src/headset/`). `engine.enterHeadset()`, called from a tap or a click, stands
   the visitor in the scene life size where they were, walking on the ground at their own height or flying at the
