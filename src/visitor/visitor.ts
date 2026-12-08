@@ -225,6 +225,8 @@ export class Visitor {
                 heightAt: (x, z) => this.ground.heightAt(x, z),
                 normalAt: (x, z) => this.ground.normalAt(x, z),
             },
+            // As in Studio's Site editor: the placed models, not the map's blocks, which are one mesh over the whole
+            // Site and would put every triangle of the town in every stretch of the arc.
             landing: () => this.shownModels().map((object) => ({ object, bounds: new THREE.Box3().setFromObject(object) })),
             reach: () => HEADSET_REACH_M,
             body: this.body,
@@ -271,7 +273,8 @@ export class Visitor {
     // The nearest model, block or ground a ray meets, or null when it meets only open sky.
     private spotAlong(ray: THREE.Ray): THREE.Vector3 | null {
         this.raycaster.ray.copy(ray)
-        const [hit] = this.raycaster.intersectObjects(this.shownModels(), true)
+        const blocks = [...this.world.with('blocks')].map(({ blocks }) => blocks)
+        const [hit] = this.raycaster.intersectObjects([...this.shownModels(), ...blocks], true)
         const ground = this.ground.raycast(ray, HORIZON_M)
         if (!hit) return ground
         return ground && ground.distanceTo(ray.origin) < hit.distance ? ground : hit.point
@@ -284,7 +287,6 @@ export class Visitor {
             const model = levels?.shown == null ? undefined : levels.loaded.get(levels.shown)
             if (model) shown.push(model)
         }
-        for (const { blocks } of this.world.with('blocks')) shown.push(blocks)
         return shown
     }
 }
