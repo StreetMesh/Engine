@@ -26,7 +26,8 @@ try {
 } finally {
     chrome.kill()
     await server.close()
-    await rm(profile, { recursive: true, force: true })
+    // Chrome is still writing to its profile for a moment after it quits.
+    await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
 }
 
 async function titleOnceDone(url) {

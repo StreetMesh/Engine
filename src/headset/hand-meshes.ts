@@ -7,9 +7,11 @@ import { Object3D, type XRHandSpace } from 'three'
 import { XRHandMeshModel } from 'three/examples/jsm/webxr/XRHandMeshModel.js'
 import { drawAsSilhouette } from './hand-silhouette.ts'
 
-// Where the WebXR input profiles' models are found, as three.js's own XR helpers find them. An Experience that serves
-// its own copy can point the headset at it instead (Headset.inputProfiles).
-export const INPUT_PROFILES_PATH = 'https://cdn.jsdelivr.net/npm/@webxr-input-profiles/assets@1.0/dist/profiles'
+// Where the WebXR input profiles' models are found, as three.js's own XR helpers find them: the Engine's own copy of the
+// ones a Quest uses (assets/webxr-input-profiles, MIT), beside its code, so a venue never fetches them from anywhere
+// else while people are in it. An Experience that serves them elsewhere can point the headset there instead
+// (Headset.inputProfiles).
+export const INPUT_PROFILES_PATH = new URL('../../assets/webxr-input-profiles/profiles', import.meta.url).href
 
 interface Side {
     holder: Object3D

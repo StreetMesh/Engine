@@ -44,6 +44,10 @@ for physically based light is a later, deliberate step.
 
 Not yet: scripts.
 
+The headset's controller and hand models are the Engine's own copy (`assets/webxr-input-profiles`, MIT), the ones a
+Quest uses, so a venue never fetches anything from another site while people are in it. `tests/own-files.test.ts`
+fails if the Engine's code ever addresses another site.
+
 ## Running it
 
 ```sh
