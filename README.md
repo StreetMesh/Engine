@@ -45,15 +45,18 @@ Not yet: lit windows, rain and snow, scripts.
 ```sh
 npm install
 node scripts/collect-assets.mjs <Studio's storage/app/public/assets> examples/old-town-mall
-npm run dev       # opens /dev/, the Old Town Mall
+npm run dev       # opens /dev/, the Old Town Mall, at http://localhost:5199/dev/
+npm run quest     # with a Quest plugged in by USB: opens the dev page on it, entering the headset at a tap
 npm test
 npm run check     # types
 ```
 
 The dev page takes `?experience=` (a folder under `examples/`), `?scene=`, and `?from=x,y,z&at=x,y,z` to fly the
 camera somewhere, looking at a point, for a screenshot; `?off=teleport,zoom` switches abilities off, and `?vr` enters
-a headset at a tap or a click on the view. Its buttons, or F and O as in Studio, switch between walking, flying and
-airplane mode.
+a headset at a tap or a click on the view. F and O, as in Studio, switch between walking, flying and airplane mode;
+the page shows no buttons or hints, which are an Experience's to add.
+
+A Quest pauses a page while the headset isn't worn, so nothing draws until it's put on.
 
 The ground's heights follow Studio's Site editor exactly: `tests/ground.test.ts` pins the Engine to the same numbers as
 Studio's `terrain.js` and its `SiteGroundTest`.
