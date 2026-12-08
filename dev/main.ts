@@ -2,7 +2,7 @@
 // airplane mode. ?experience= names the folder under examples/ and ?scene= its scene; by default the Old Town Mall.
 // It adds no hints or notices: those are an Experience's to give, if it wants them, not the Engine's.
 import * as THREE from 'three'
-import { Engine, STILL, stickLean } from '../src/index.ts'
+import { Engine, STILL, stickLean, type Weather } from '../src/index.ts'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!
 const status = document.querySelector<HTMLElement>('#status')!
@@ -13,13 +13,15 @@ const scene = query.get('scene') ?? `scenes/${experience}.json`
 
 const engine = new Engine(canvas)
 const { visitor } = engine
+// ?hour=21&weather=rain shows the scene at another time or in other weather than its own.
+const hour = query.get('hour')
 const fit = () => engine.resize(canvas.clientWidth, canvas.clientHeight)
 window.addEventListener('resize', fit)
 fit()
 
-
 try {
     await engine.open(`/examples/${experience}/`, scene)
+    if (hour !== null) engine.setEnvironment({ sky: 'daylight', hour: Number(hour), weather: (query.get('weather') ?? 'clear') as Weather })
 } catch (failure) {
     status.textContent = failure instanceof Error ? failure.message : String(failure)
     throw failure

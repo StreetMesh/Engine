@@ -7,7 +7,8 @@ import type { World } from 'miniplex'
 import * as THREE from 'three'
 import { PinnedFiles } from './assets.ts'
 import { pixelAngle } from './detail-levels.ts'
-import type { AssetsLock, Scene } from './formats.ts'
+import type { AssetsLock, EnvironmentComponent, Scene } from './formats.ts'
+import { lightWindows } from './look.ts'
 import { loadModel, showLevels } from './models.ts'
 import { standSite } from './site/site.ts'
 import { HORIZON_M } from './site/scenery.ts'
@@ -56,14 +57,23 @@ export class Engine {
         this.visitor.arrive(spawn?.object3d ?? null, spawn?.spawn?.mode)
         this.reshadow()
 
-        // Models stream in after the scene opens; each one that arrives changes the shadows and what the visitor bumps into.
+        // Models stream in after the scene opens; each one that arrives changes the shadows and what the visitor bumps into,
+        // and its windows take the light as it is.
         for (const entity of this.world.with('model', 'asset', 'object3d')) {
             const arrived = () => {
+                lightWindows(entity.windowGlass ?? [], this.sky.windows)
                 this.reshadow()
                 this.visitor.modelsChanged()
             }
             loadModel(entity, this.files, arrived).catch((failure) => console.error(`${entity.id} didn't load`, failure))
         }
+    }
+
+    // Changes the sky as the scene runs, such as to another hour or kind of weather, and every window's glow with it.
+    setEnvironment(environment: EnvironmentComponent): void {
+        this.sky.set(environment)
+        for (const entity of this.world.with('windowGlass')) lightWindows(entity.windowGlass, this.sky.windows)
+        this.reshadow()
     }
 
     // Runs every frame from now on, with the seconds since the last.

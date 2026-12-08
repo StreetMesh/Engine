@@ -29,6 +29,11 @@ export class Sky {
         scene.add(this.hemisphere, this.sun, this.sun.target)
     }
 
+    // How brightly windows glow under the sky as it is: 0 by day, 1 at night, and 0 under a flat colour.
+    get windows(): number {
+        return this.light?.windows ?? 0
+    }
+
     set(environment: EnvironmentComponent): void {
         if (environment.sky === 'color') {
             this.light = null

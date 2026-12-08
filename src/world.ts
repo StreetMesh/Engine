@@ -23,6 +23,8 @@ export interface Entity {
     levels?: { loaded: Map<number, THREE.Object3D>; shown: number | null }
     // A Site's ground, in its own frame.
     ground?: Ground
+    // A model's window glass, which glows as the sky darkens.
+    windowGlass?: THREE.MeshStandardMaterial[]
 }
 
 export function createWorld(): World<Entity> {

@@ -7,6 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { PinnedFiles } from './assets.ts'
 import { chooseLevel } from './detail-levels.ts'
 import { EXTENSIONS, isLevelFile, type LevelFile } from './formats.ts'
+import { presentModel } from './look.ts'
 import type { Entity } from './world.ts'
 
 const loader = new GLTFLoader()
@@ -20,9 +21,7 @@ export async function loadModel(entity: Entity, files: PinnedFiles, onLoaded: ()
     await Promise.all(
         levels.map(async (file) => {
             const gltf = await loader.parseAsync(await files.bytes(file, extension), '')
-            gltf.scene.traverse((part) => {
-                part.castShadow = part.receiveShadow = true
-            })
+            entity.windowGlass = [...(entity.windowGlass ?? []), ...presentModel(gltf.scene)]
             gltf.scene.visible = false
             entity.object3d!.add(gltf.scene)
             entity.levels!.loaded.set(file.level, gltf.scene)
