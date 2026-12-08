@@ -30,3 +30,12 @@ it('follows a Site moved, raised and turned in the scene', () => {
     expect(down.y).toBeCloseTo(10, 1)
     expect(down.z).toBeCloseTo(-50, 6)
 })
+
+it("faces up the ground's slope, for a headset's arc to land on", () => {
+    const ground = new SiteGround(new Ground(heights, 2000, samples))
+    const normal = ground.normalAt(0, 0)
+    expect(normal.x).toBeCloseTo(-0.1 / Math.hypot(0.1, 1), 6)
+    expect(normal.y).toBeCloseTo(1 / Math.hypot(0.1, 1), 6)
+    expect(normal.z).toBeCloseTo(0, 9)
+    expect(new SiteGround().normalAt(5, 5).y).toBe(1)
+})

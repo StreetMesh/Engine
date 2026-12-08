@@ -3,6 +3,7 @@ import { PerspectiveCamera, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { EVERY_ABILITY, FlyControls, STILL } from '../src/visitor/fly-controls.ts'
 import { Visitor } from '../src/visitor/visitor.ts'
+import { fakeHeadset } from './fake-headset.ts'
 
 // Node has no DOM; the controls only ask whether a key's target is a field on the page.
 const page = globalThis as { HTMLElement?: unknown }
@@ -35,6 +36,7 @@ const controlsWith = (fields: Record<string, unknown> = {}): FlyControls =>
 const visitorWith = (controls: FlyControls): Visitor =>
     Object.assign(Object.create(Visitor.prototype) as Visitor, {
         controls,
+        headset: fakeHeadset().headset,
         camera: controls.camera,
         modes: { walk: true, fly: true, airplane: true },
         onLocomotion: () => {},
@@ -97,6 +99,15 @@ describe('switching ways of getting about off', () => {
         expect(visitor.locomotion).toBe('walk')
         expect(visitor.switchFlyingAndWalking()).toBe(false)
         expect(visitor.allowed).toMatchObject({ walk: true, fly: false, airplane: false, zoom: true })
+    })
+
+    it("switches the headset's abilities with the same allow, and says which are on with the rest", () => {
+        const visitor = visitorWith(controlsWith())
+        visitor.allow({ teleport: false, wristLook: false, zoom: false })
+        expect(visitor.headset.abilities).toMatchObject({ teleport: false, wristLook: false, snapTurn: true })
+        expect(visitor.controls.abilities).toMatchObject({ zoom: false, move: true })
+        expect(visitor.controls.abilities).not.toHaveProperty('teleport')
+        expect(visitor.allowed).toMatchObject({ teleport: false, snapTurn: true, step: true, moveWithHands: true, wristLook: false, zoom: false, walk: true })
     })
 
     it('never leaves a visitor with no way of getting about', () => {

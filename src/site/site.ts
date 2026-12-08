@@ -13,8 +13,9 @@ import { groundMeshes } from './scenery.ts'
 
 const DEGREE = Math.PI / 180
 
-// Builds the Site under its entity's object, keeping its ground and its map's blocks on the entity for the visitor to
-// stand on and bump into, and returns the area its placements cover, for the sky to frame.
+// Builds the Site under its entity's object, keeping its ground on the entity for the visitor to stand on, and returns
+// the area its placements cover, for the sky to frame. The map's blocks are scenery, as in Studio's Site editor: nothing
+// stands on them, bumps into them or lands on them.
 export async function standSite(entity: Entity, world: World<Entity>, files: PinnedFiles, maxTexture: number): Promise<Area> {
     const { asset, object3d } = entity
     const options = { terrain: true, map: true, empty_plots: 'clear', ...entity.site }
@@ -35,9 +36,7 @@ export async function standSite(entity: Entity, world: World<Entity>, files: Pin
     if (options.terrain) object3d!.add(...groundMeshes(ground, painted))
     world.addComponent(entity, 'ground', ground)
     if (map) {
-        const blocks = buildingBlocks(map, ground, new Set(standing.flatMap(([, placement]) => placement.hides ?? [])))
-        object3d!.add(blocks)
-        world.addComponent(entity, 'blocks', blocks)
+        object3d!.add(buildingBlocks(map, ground, new Set(standing.flatMap(([, placement]) => placement.hides ?? []))))
     }
 
     for (const [id, placement] of Object.entries(site.placements)) {

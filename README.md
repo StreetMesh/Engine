@@ -20,27 +20,43 @@ Engine refuses any whose bytes don't hash to the name they were pinned by.
 - **Walking and flying:** Studio's controls and tuning (`src/visitor/`). W A S D move, Q and E go down and up, Shift
   runs, Space jumps, a click takes the mouse to aim with and Esc lets it go; the wheel zooms, a finger looks round, two
   pinch, and a thumb stick moves on a touch screen. Airplane mode looks straight down, as on a map. The visitor's Body
-  stands on the Site's ground and is stopped by every model and the map's blocks; it knows nothing of keys or
-  pointers, so a headset can move it later. `engine.visitor` switches between walking, flying and airplane mode.
+  stands on the Site's ground and is stopped by every placed model (the map's blocks are scenery, as in Studio); it knows nothing of keys or
+  pointers, so a headset can move it too. `engine.visitor` switches between walking, flying and airplane mode.
+- **Headsets:** Studio's headset layer (`src/headset/`). `engine.enterHeadset()`, called from a tap or a click, stands
+  the visitor in the scene life size where they were, walking on the ground at their own height or flying at the
+  height they were at; `engine.leaveHeadset()` brings them back, and `engine.headsetAvailable()` says whether there's a
+  headset to use. With controllers, push a stick forward to aim the arc and let go to land there, flick it left or
+  right to turn 45° and back to step back. With hands, curl the hand and tap the thumb on the index finger to bring up
+  the arc and again to go, and swipe the thumb along it to turn or step. Turns and teleports go about the head, and
+  steps and landings use the visitor's own ground and models. Looking at the back of a wrist as at a watch tells the
+  Experience, through `visitor.onWristLook`; the Engine opens nothing.
+- **Switching abilities:** `engine.visitor.allow({ ... })` switches each way of getting about and each ability on or
+  off as the Experience runs, and `visitor.allowed` says which are on. On screen: `walk`, `fly`, `airplane`, `move`,
+  `look`, `jump`, `run`, `zoom`, `pull` and `changeSpeed`. In a headset: `teleport`, `snapTurn`, `step`,
+  `moveWithHands` and `wristLook`. Switching one off stops whatever it was doing at once.
 
 It renders as Studio did on three.js r147, so the two match: colours as written and light in r147's units. Retuning
 for physically based light is a later, deliberate step.
 
-Not yet: headsets, lit windows, rain and snow, scripts.
+Not yet: lit windows, rain and snow, scripts.
 
 ## Running it
 
 ```sh
 npm install
 node scripts/collect-assets.mjs <Studio's storage/app/public/assets> examples/old-town-mall
-npm run dev       # opens /dev/, the Old Town Mall
+npm run dev       # opens /dev/, the Old Town Mall, at http://localhost:5199/dev/
+npm run quest     # with a Quest plugged in by USB: opens the dev page on it, entering the headset at a tap
 npm test
 npm run check     # types
 ```
 
 The dev page takes `?experience=` (a folder under `examples/`), `?scene=`, and `?from=x,y,z&at=x,y,z` to fly the
-camera somewhere, looking at a point, for a screenshot. Its buttons, or F and O as in Studio, switch between walking,
-flying and airplane mode.
+camera somewhere, looking at a point, for a screenshot; `?off=teleport,zoom` switches abilities off, and `?vr` enters
+a headset at a tap or a click on the view. F and O, as in Studio, switch between walking, flying and airplane mode;
+the page shows no buttons or hints, which are an Experience's to add.
+
+A Quest pauses a page while the headset isn't worn, so nothing draws until it's put on.
 
 The ground's heights follow Studio's Site editor exactly: `tests/ground.test.ts` pins the Engine to the same numbers as
 Studio's `terrain.js` and its `SiteGroundTest`.

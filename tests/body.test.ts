@@ -1,5 +1,5 @@
 // Ported from Studio's resources/js/site/__tests__/body.test.mjs: the visitor's body walks and flies as Studio's does.
-import { BoxGeometry, Mesh, Vector3 } from 'three'
+import { BoxGeometry, Mesh, Ray, Vector3 } from 'three'
 import { expect, it } from 'vitest'
 import { Body, EYE_HEIGHT_M } from '../src/visitor/body.ts'
 import { Obstacles, Solid } from '../src/visitor/obstacles.ts'
@@ -109,4 +109,12 @@ it('a body is stopped by whichever building it meets, each filed on its own', ()
     const eye = new Vector3(100, 10, 20)
     body.move(eye, new Vector3(0, 0, -30), 1, false)
     expect(eye.z, `stopped at ${eye.z}`).toBeGreaterThanOrEqual(5.29)
+})
+
+it("finds a wall in a headset's step, and nothing past the stride or over a kerb", () => {
+    const obstacles = new Obstacles([new Solid(box(4, 3, 1, 0, -1)), new Solid(box(4, 0.3, 4, 10, 0))])
+    const chest = (x: number) => new Ray(new Vector3(x, 1.2, 0), new Vector3(0, 0, -1))
+    expect(obstacles.firstAlong(chest(0), 0.8)).toBeCloseTo(0.5, 9)
+    expect(obstacles.firstAlong(chest(0), 0.4)).toBe(null)
+    expect(obstacles.firstAlong(chest(10), 0.8)).toBe(null)
 })
