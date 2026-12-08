@@ -22,9 +22,8 @@ export interface Entity {
     asset?: Asset
     // The levels of detail loaded so far, by level, and the one shown.
     levels?: { loaded: Map<number, THREE.Object3D>; shown: number | null }
-    // A Site's ground, in its own frame, and its map's buildings as blocks, when the map shows.
+    // A Site's ground, in its own frame.
     ground?: Ground
-    blocks?: THREE.Mesh
     // The area a Site's placements are planned over, in its own frame, which the rain finds roofs across.
     plan?: PlanArea
     // A model's window glass, which glows as the sky darkens.

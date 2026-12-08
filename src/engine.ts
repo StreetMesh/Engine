@@ -39,7 +39,7 @@ export class Engine {
         this.renderer.shadowMap.enabled = true
         this.renderer.shadowMap.type = THREE.PCFShadowMap
         this.renderer.shadowMap.autoUpdate = false
-        this.visitor = new Visitor(this.camera, canvas, this.world)
+        this.visitor = new Visitor(this.camera, this.renderer, this.world, this.scene)
     }
 
     // Opens a scene: root is the Experience's address, where assets.lock.json and assets/ sit; scene is its path there.
@@ -107,7 +107,25 @@ export class Engine {
         })
     }
 
+    // Whether this browser has a headset to stand in.
+    headsetAvailable(): Promise<boolean> {
+        return this.visitor.headset.available()
+    }
+
+    // Stands the visitor in the scene in a headset, where they are, walking or flying as they were. Call it straight
+    // from a click or a tap: a browser opens a headset only in answer to one. Says whether it did.
+    enterHeadset(): Promise<boolean> {
+        return this.visitor.headset.enter()
+    }
+
+    // Back to the screen, where the visitor was when they put the headset on.
+    leaveHeadset(): Promise<void> {
+        return this.visitor.headset.leave()
+    }
+
     resize(width: number, height: number): void {
+        // A headset sets its own size, and three.js won't change it while one is in use.
+        if (this.renderer.xr.isPresenting) return
         this.renderer.setSize(width, height, false)
         this.camera.aspect = width / Math.max(1, height)
         this.camera.updateProjectionMatrix()

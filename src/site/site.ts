@@ -26,9 +26,10 @@ export interface PlanArea {
     south: number
 }
 
-// Builds the Site under its entity's object, keeping its ground and its map's blocks on the entity for the visitor to
-// stand on and bump into, and its planned area for the rain to fall over, and returns the area its placements cover,
-// for the sky to frame. snowfall: the snow lying on its ground.
+// Builds the Site under its entity's object, keeping its ground on the entity for the visitor to stand on and its
+// planned area for the rain to fall over, and returns the area its placements cover, for the sky to frame. The map's
+// blocks are scenery, as in Studio's Site editor: nothing stands on them, bumps into them or lands on them.
+// snowfall: the snow lying on its ground.
 export async function standSite(entity: Entity, world: World<Entity>, files: PinnedFiles, maxTexture: number, snowfall: Snowfall): Promise<Area> {
     const { asset, object3d } = entity
     const options = { terrain: true, map: true, empty_plots: 'clear', ...entity.site }
@@ -50,9 +51,7 @@ export async function standSite(entity: Entity, world: World<Entity>, files: Pin
     world.addComponent(entity, 'ground', ground)
     world.addComponent(entity, 'plan', plannedArea(Object.values(site.placements)))
     if (map) {
-        const blocks = buildingBlocks(map, ground, new Set(standing.flatMap(([, placement]) => placement.hides ?? [])))
-        object3d!.add(blocks)
-        world.addComponent(entity, 'blocks', blocks)
+        object3d!.add(buildingBlocks(map, ground, new Set(standing.flatMap(([, placement]) => placement.hides ?? []))))
     }
 
     for (const [id, placement] of Object.entries(site.placements)) {
