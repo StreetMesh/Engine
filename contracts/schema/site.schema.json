@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://streetmesh.com/schema/site-1.json",
+  "title": "StreetMesh Site, version 1",
+  "description": "See contracts/site.md. That every placement's asset is in the Site's assets, and every hidden building is in its map, is checked by readers, not this schema.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "name",
+    "assets",
+    "placements"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "streetmesh-site"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "place": {
+      "type": "object",
+      "required": [
+        "name",
+        "latitude",
+        "longitude",
+        "elevation_m"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "elevation_m": {
+          "type": "number"
+        }
+      }
+    },
+    "terrain": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "bytes",
+        "size",
+        "samples"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "$ref": "assets-lock-1.json#/$defs/sha256"
+        },
+        "bytes": {
+          "$ref": "assets-lock-1.json#/$defs/bytes"
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "attribution": {
+          "type": "string"
+        }
+      }
+    },
+    "map": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "$ref": "assets-lock-1.json#/$defs/sha256"
+        },
+        "bytes": {
+          "$ref": "assets-lock-1.json#/$defs/bytes"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        }
+      }
+    },
+    "assets": {
+      "$ref": "assets-lock-1.json#/$defs/assets"
+    },
+    "placements": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "scene-1.json#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "transform"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "asset": {
+            "$ref": "scene-1.json#/$defs/id"
+          },
+          "transform": {
+            "$ref": "scene-1.json#/$defs/transform"
+          },
+          "pad": {
+            "type": "object",
+            "required": [
+              "width",
+              "depth"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "depth": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "hides": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

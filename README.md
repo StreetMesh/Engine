@@ -1,8 +1,9 @@
 # StreetMesh Engine
 
 Plays StreetMesh Experiences in a browser or a headset, on plain three.js (r185). It reads the open file formats in
-Studio's `contracts/`: a scene of entities and components, the asset lockfile that pins every asset by version and
-hash, and Sites, the real places Studio lays out.
+[`contracts/`](contracts/README.md): a scene of entities and components, the asset lockfile that pins every asset by
+version and hash, and Sites, the real places Studio lays out. Studio writes files that follow them;
+`tests/contracts.test.ts` checks the worked example, [`examples/old-town-mall`](examples/old-town-mall), against them.
 
 The Engine never needs Studio to run: an Experience's files sit beside it at `assets/<sha256>.<extension>`, and the
 Engine refuses any whose bytes don't hash to the name they were pinned by.

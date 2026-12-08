@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://streetmesh.com/schema/assets-lock-1.json",
+  "title": "StreetMesh asset lockfile, version 1",
+  "description": "See contracts/assets-lock.md.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "streetmesh-assets-lock"
+    },
+    "version": {
+      "const": 1
+    },
+    "assets": {
+      "$ref": "#/$defs/assets"
+    }
+  },
+  "$defs": {
+    "assets": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "levelFile": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "bytes",
+        "level",
+        "geometric_error_m"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "$ref": "#/$defs/bytes"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "geometric_error_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "triangles": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "$ref": "#/$defs/bytes"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "studio",
+        "id",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "studio": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "type",
+        "title",
+        "files"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "building",
+            "prop",
+            "vehicle",
+            "plant",
+            "animal",
+            "person",
+            "site"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "person",
+              "site"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "files": {
+            "items": {
+              "$ref": "#/$defs/file"
+            },
+            "maxItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "files": {
+            "items": {
+              "$ref": "#/$defs/levelFile"
+            }
+          }
+        }
+      }
+    }
+  }
+}

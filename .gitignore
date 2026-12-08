@@ -3,3 +3,5 @@ dist/
 # Pinned files are named by hash and kept out of git; scripts/collect-assets.ts copies them from a Studio.
 examples/*/assets/*
 !examples/*/assets/.gitkeep
+# The worked example's Site file stays in git, so the example can be read whole; its ground, map and models don't.
+!examples/old-town-mall/assets/9776c9a3f73aa01880762e9392aac691c00907a39ecee9431b3be259464130e5.json
