@@ -14,7 +14,9 @@
     "scripts": {
         "dev": "vite dev",
         "test": "vitest run",
-        "check": "tsc --noEmit"
+        "check": "tsc --noEmit",
+        "smoke:headset": "node scripts/headset-smoke.mjs",
+        "quest": "sh scripts/quest.sh"
     },
     "dependencies": {
         "miniplex": "2.0.0",
@@ -23,6 +25,7 @@
     "devDependencies": {
         "@types/node": "22.20.7",
         "@types/three": "0.185.0",
+        "iwer": "2.9.2",
         "typescript": "7.0.2",
         "vite": "8.4.1",
         "vitest": "5.1.2"

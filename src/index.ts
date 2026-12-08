@@ -1,4 +1,5 @@
 export { Engine } from './engine.ts'
+export { EVERY_HEADSET_ABILITY, type HeadsetAbilities } from './headset/headset.ts'
 export { PinnedFiles, PinnedFileMismatch, hashOf } from './assets.ts'
 export { Body, EYE_HEIGHT_M } from './visitor/body.ts'
 export { EVERY_ABILITY, FlyControls, STILL, stickLean, type Abilities } from './visitor/fly-controls.ts'
