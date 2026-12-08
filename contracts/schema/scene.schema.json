@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://streetmesh.com/schema/scene-1.json",
+  "title": "StreetMesh scene, version 1",
+  "description": "See contracts/scene.md. Rules across entities (parents, arrive_at, one environment) and against the asset lockfile are checked by readers, not this schema.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "name",
+    "entities"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "streetmesh-scene"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "arrive_at": {
+      "$ref": "#/$defs/id"
+    },
+    "entities": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/entity"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "vector": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/vector"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vector"
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ]
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "components"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "parent": {
+          "$ref": "#/$defs/id"
+        },
+        "components": {
+          "$ref": "#/$defs/components"
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "properties": {
+        "transform": {
+          "$ref": "#/$defs/transform"
+        },
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "site": {
+          "$ref": "#/$defs/site"
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "spawn": {
+          "$ref": "#/$defs/spawn"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+/[a-z0-9-]+$": {
+          "description": "An Experience's own component, kept for its scripts."
+        }
+      },
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "asset"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "required": [
+        "asset"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "$ref": "#/$defs/id"
+        },
+        "terrain": {
+          "type": "boolean"
+        },
+        "map": {
+          "type": "boolean"
+        },
+        "empty_plots": {
+          "enum": [
+            "clear",
+            "map"
+          ]
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sky": {
+          "enum": [
+            "daylight",
+            "color"
+          ]
+        },
+        "hour": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "weather": {
+          "enum": [
+            "clear",
+            "overcast",
+            "fog",
+            "rain",
+            "snow"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        }
+      },
+      "if": {
+        "properties": {
+          "sky": {
+            "const": "color"
+          }
+        },
+        "required": [
+          "sky"
+        ]
+      },
+      "then": {
+        "properties": {
+          "hour": false,
+          "weather": false
+        }
+      },
+      "else": {
+        "properties": {
+          "color": false
+        }
+      }
+    },
+    "spawn": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "walk",
+            "fly",
+            "airplane"
+          ]
+        }
+      }
+    }
+  }
+}

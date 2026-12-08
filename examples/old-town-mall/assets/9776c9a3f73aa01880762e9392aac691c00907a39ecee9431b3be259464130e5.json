@@ -1,0 +1,2918 @@
+{
+    "format": "streetmesh-site",
+    "version": 1,
+    "name": "Old Town Mall — Loudoun & Boscawen",
+    "place": {
+        "name": "Loudoun St & Boscawen St, Winchester, Virginia",
+        "latitude": 39.18406,
+        "longitude": -78.16565,
+        "elevation_m": 214.3
+    },
+    "terrain": {
+        "sha256": "9deabd23e2e8d23fa0586fb999c9fa6b04b2e65db1e221309afc112729be986b",
+        "bytes": 1444804,
+        "size": 3000.0,
+        "samples": 601,
+        "attribution": "Elevation from Mapzen's Terrain Tiles on AWS: 3DEP data courtesy of the U.S. Geological Survey"
+    },
+    "map": {
+        "sha256": "f83ca485a8e13a12439dfa96e6a7cda1dfca9bb38d667c12c0881f42ec73e8d4",
+        "bytes": 1013694,
+        "attribution": "Map data © OpenStreetMap contributors",
+        "licence": "ODbL-1.0"
+    },
+    "assets": {
+        "frederick-county-courthouse": {
+            "type": "building",
+            "title": "Frederick County Courthouse",
+            "source": {
+                "studio": "https://studio.streetmesh.test",
+                "id": "01m6fk14ysv257m7ztn4xyn17p",
+                "version": 1
+            },
+            "files": [
+                {
+                    "sha256": "ffa36ebf5d51c95f1417d8dda4373d76f8661e724ce7cc7f617582c0af9e0373",
+                    "bytes": 735216,
+                    "level": 0,
+                    "geometric_error_m": 0.0,
+                    "triangles": 10696
+                },
+                {
+                    "sha256": "a16e95eebab4d6f33d4af39f544e48fd090c30270a5efdc656b082b1d8a9ffd1",
+                    "bytes": 328120,
+                    "level": 1,
+                    "geometric_error_m": 0.08,
+                    "triangles": 3183
+                },
+                {
+                    "sha256": "fc84280b2dbfffd2fd677af37bd566197983e693c2cf225d3cbe559b8f4c484e",
+                    "bytes": 157536,
+                    "level": 2,
+                    "geometric_error_m": 0.25,
+                    "triangles": 1509
+                }
+            ]
+        }
+    },
+    "placements": {
+        "135-n-loudoun-st": {
+            "name": "135 N Loudoun St",
+            "transform": {
+                "position": [
+                    10.71,
+                    1.38,
+                    -157.81
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 8.75,
+                "depth": 56.75
+            },
+            "hides": [
+                2419
+            ]
+        },
+        "54-s-loudoun-st": {
+            "name": "54 S Loudoun St",
+            "transform": {
+                "position": [
+                    1.13,
+                    0.607,
+                    131.49
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.5,
+                "depth": 59.0
+            },
+            "hides": [
+                2402,
+                2403
+            ]
+        },
+        "47-s-cameron-st": {
+            "name": "47 S Cameron St",
+            "transform": {
+                "position": [
+                    55.13,
+                    0.246,
+                    149.84
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 12.5,
+                "depth": 54.75
+            },
+            "hides": [
+                2766
+            ]
+        },
+        "7-n-loudoun-st": {
+            "name": "7 N Loudoun St",
+            "transform": {
+                "position": [
+                    -26.18,
+                    0.487,
+                    -31.96
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 4.0,
+                "depth": 57.0
+            },
+            "hides": [
+                2373
+            ]
+        },
+        "101-n-loudoun-st": {
+            "name": "101 N Loudoun St",
+            "transform": {
+                "position": [
+                    -10.21,
+                    1.063,
+                    -85.85
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 6.0,
+                "depth": 56.75
+            },
+            "hides": [
+                2373
+            ]
+        },
+        "147-n-loudoun-st": {
+            "name": "147 N Loudoun St",
+            "transform": {
+                "position": [
+                    18.7,
+                    1.524,
+                    -184.85
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.25,
+                "depth": 56.5
+            },
+            "hides": [
+                2419
+            ]
+        },
+        "102-s-loudoun-st": {
+            "name": "102 S Loudoun St",
+            "transform": {
+                "position": [
+                    -2.34,
+                    0.689,
+                    143.34
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 14.75,
+                "depth": 59.0
+            },
+            "hides": [
+                2402
+            ]
+        },
+        "43-s-cameron-st": {
+            "name": "43 S Cameron St",
+            "transform": {
+                "position": [
+                    58.0,
+                    0.124,
+                    139.64
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 7.25,
+                "depth": 54.5
+            },
+            "hides": [
+                2766,
+                2768
+            ]
+        },
+        "1-n-loudoun-st": {
+            "name": "1 N Loudoun St",
+            "transform": {
+                "position": [
+                    -18.91,
+                    0.303,
+                    -19.34
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 15.0,
+                "depth": 36.25
+            },
+            "hides": [
+                2373
+            ]
+        },
+        "31-e-piccadilly-st": {
+            "name": "31 E Piccadilly St",
+            "transform": {
+                "position": [
+                    145.34,
+                    1.247,
+                    -208.39
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 13.75,
+                "depth": 33.25
+            }
+        },
+        "112-n-loudoun-st": {
+            "name": "112 N Loudoun St",
+            "transform": {
+                "position": [
+                    62.76,
+                    0.92,
+                    -85.74
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 7.75,
+                "depth": 55.5
+            },
+            "hides": [
+                2415,
+                2756
+            ]
+        },
+        "135-n-cameron-st": {
+            "name": "135 N Cameron St",
+            "transform": {
+                "position": [
+                    175.81,
+                    1.407,
+                    -187.86
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 17.0,
+                "depth": 14.25
+            }
+        },
+        "139-n-cameron-st": {
+            "name": "139 N Cameron St",
+            "transform": {
+                "position": [
+                    180.88,
+                    1.411,
+                    -204.9
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 18.75,
+                "depth": 14.5
+            }
+        },
+        "21-e-boscawen-st": {
+            "name": "21 E Boscawen St",
+            "transform": {
+                "position": [
+                    62.23,
+                    -0.402,
+                    42.27
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.25,
+                "depth": 36.0
+            },
+            "hides": [
+                2757
+            ]
+        },
+        "115-n-cameron-st": {
+            "name": "115 N Cameron St",
+            "transform": {
+                "position": [
+                    127.1,
+                    1.251,
+                    -94.03
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 56.5,
+                "depth": 54.5
+            },
+            "hides": [
+                2596
+            ]
+        },
+        "100-n-loudoun-st": {
+            "name": "100 N Loudoun St",
+            "transform": {
+                "position": [
+                    58.73,
+                    0.91,
+                    -72.87
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 19.25,
+                "depth": 55.0
+            },
+            "hides": [
+                2415,
+                2756
+            ]
+        },
+        "38-rouss-ave": {
+            "name": "38 Rouss Ave",
+            "transform": {
+                "position": [
+                    115.92,
+                    1.244,
+                    -56.83
+                ],
+                "rotation": [
+                    0.0,
+                    -16.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 55.25,
+                "depth": 19.5
+            },
+            "hides": [
+                2574,
+                2581
+            ]
+        },
+        "11-s-loudoun-st": {
+            "name": "11 S Loudoun St",
+            "transform": {
+                "position": [
+                    -42.28,
+                    0.463,
+                    23.58
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 13.75,
+                "depth": 59.5
+            },
+            "hides": [
+                2425
+            ]
+        },
+        "7-s-loudoun-st": {
+            "name": "7 S Loudoun St",
+            "transform": {
+                "position": [
+                    -38.75,
+                    0.429,
+                    11.82
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.5,
+                "depth": 59.5
+            },
+            "hides": [
+                2396,
+                2397
+            ]
+        },
+        "160-n-indian-aly": {
+            "name": "160 N Indian Aly",
+            "transform": {
+                "position": [
+                    11.38,
+                    1.795,
+                    -220.97
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 15.75,
+                "depth": 21.75
+            }
+        },
+        "37-w-boscawen-st": {
+            "name": "37 W Boscawen St",
+            "transform": {
+                "position": [
+                    -113.11,
+                    1.011,
+                    9.34
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 13.25,
+                "depth": 64.75
+            },
+            "hides": [
+                2416
+            ]
+        },
+        "129-s-loudoun-st": {
+            "name": "129 S Loudoun St",
+            "transform": {
+                "position": [
+                    -88.58,
+                    1.231,
+                    181.29
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 11.25,
+                "depth": 60.0
+            },
+            "hides": [
+                2427
+            ]
+        },
+        "44-s-loudoun-st": {
+            "name": "44 S Loudoun St",
+            "transform": {
+                "position": [
+                    5.14,
+                    0.502,
+                    118.17
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 18.5,
+                "depth": 59.25
+            },
+            "hides": [
+                2403
+            ]
+        },
+        "150-n-loudoun-st": {
+            "name": "150 N Loudoun St",
+            "transform": {
+                "position": [
+                    89.21,
+                    1.051,
+                    -172.7
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 7.75,
+                "depth": 57.5
+            },
+            "hides": [
+                2758
+            ]
+        },
+        "25-s-loudoun-st": {
+            "name": "25 S Loudoun St",
+            "transform": {
+                "position": [
+                    -51.49,
+                    0.481,
+                    54.82
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 18.0,
+                "depth": 59.75
+            },
+            "hides": [
+                2387,
+                2563
+            ]
+        },
+        "38-s-loudoun-st": {
+            "name": "38 S Loudoun St",
+            "transform": {
+                "position": [
+                    9.6,
+                    0.285,
+                    102.91
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 12.25,
+                "depth": 59.25
+            }
+        },
+        "167-n-loudoun-st": {
+            "name": "167 N Loudoun St",
+            "transform": {
+                "position": [
+                    31.43,
+                    1.415,
+                    -227.68
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 8.0,
+                "depth": 56.25
+            },
+            "hides": [
+                2389
+            ]
+        },
+        "9-n-loudoun-st": {
+            "name": "9 N Loudoun St",
+            "transform": {
+                "position": [
+                    -21.83,
+                    0.698,
+                    -46.27
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 24.75,
+                "depth": 56.75
+            },
+            "hides": [
+                2373
+            ]
+        },
+        "41-s-cameron-st": {
+            "name": "41 S Cameron St",
+            "transform": {
+                "position": [
+                    64.22,
+                    -0.013,
+                    133.04
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 8.75,
+                "depth": 46.25
+            },
+            "hides": [
+                2768
+            ]
+        },
+        "37-s-cameron-st": {
+            "name": "37 S Cameron St",
+            "transform": {
+                "position": [
+                    63.66,
+                    -0.035,
+                    120.87
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 7.75,
+                "depth": 54.75
+            },
+            "hides": [
+                2723
+            ]
+        },
+        "15-w-boscawen-st": {
+            "name": "15 W Boscawen St",
+            "transform": {
+                "position": [
+                    -45.88,
+                    0.551,
+                    -2.54
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.75,
+                "depth": 12.75
+            },
+            "hides": [
+                2396
+            ]
+        },
+        "12-s-braddock-st": {
+            "name": "12 S Braddock St",
+            "transform": {
+                "position": [
+                    -129.59,
+                    1.282,
+                    14.54
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 18.25,
+                "depth": 13.75
+            },
+            "hides": [
+                2416
+            ]
+        },
+        "41-e-piccadilly-st": {
+            "name": "41 E Piccadilly St",
+            "transform": {
+                "position": [
+                    168.09,
+                    1.358,
+                    -201.15
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 8.0,
+                "depth": 33.5
+            }
+        },
+        "22-s-braddock-st": {
+            "name": "22 S Braddock St",
+            "transform": {
+                "position": [
+                    -133.15,
+                    1.327,
+                    48.43
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 13.5,
+                "depth": 26.25
+            },
+            "hides": [
+                2404
+            ]
+        },
+        "157-n-loudoun-st": {
+            "name": "157 N Loudoun St",
+            "transform": {
+                "position": [
+                    23.74,
+                    1.511,
+                    -201.63
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 8.25,
+                "depth": 56.5
+            },
+            "hides": [
+                2419
+            ]
+        },
+        "151-n-loudoun-st": {
+            "name": "151 N Loudoun St",
+            "transform": {
+                "position": [
+                    21.32,
+                    1.475,
+                    -193.58
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 8.25,
+                "depth": 56.5
+            },
+            "hides": [
+                2419
+            ]
+        },
+        "160-n-loudoun-st": {
+            "name": "160 N Loudoun St",
+            "transform": {
+                "position": [
+                    94.88,
+                    0.995,
+                    -191.59
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.5,
+                "depth": 58.25
+            },
+            "hides": [
+                2767
+            ]
+        },
+        "126-n-loudoun-st": {
+            "name": "126 N Loudoun St",
+            "transform": {
+                "position": [
+                    75.04,
+                    1.027,
+                    -126.44
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 12.0,
+                "depth": 56.25
+            },
+            "hides": [
+                2405,
+                2406,
+                2762,
+                2763
+            ]
+        },
+        "41-s-loudoun-st": {
+            "name": "41 S Loudoun St",
+            "transform": {
+                "position": [
+                    -60.25,
+                    0.665,
+                    84.67
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 6.5,
+                "depth": 60.0
+            },
+            "hides": [
+                2380,
+                2398,
+                2399
+            ]
+        },
+        "18-s-braddock-st": {
+            "name": "18 S Braddock St",
+            "transform": {
+                "position": [
+                    -133.19,
+                    1.423,
+                    26.31
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 5.5,
+                "depth": 13.5
+            },
+            "hides": [
+                2416
+            ]
+        },
+        "7-w-piccadilly-st": {
+            "name": "7 W Piccadilly St",
+            "transform": {
+                "position": [
+                    35.55,
+                    1.55,
+                    -250.69
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 18.5,
+                "depth": 16.75
+            },
+            "hides": [
+                2422
+            ]
+        },
+        "139-s-loudoun-st": {
+            "name": "139 S Loudoun St",
+            "transform": {
+                "position": [
+                    -71.26,
+                    1.443,
+                    203.72
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 10.25,
+                "depth": 14.25
+            },
+            "hides": [
+                2395
+            ]
+        },
+        "137-s-loudoun-st": {
+            "name": "137 S Loudoun St",
+            "transform": {
+                "position": [
+                    -90.9,
+                    1.461,
+                    189.65
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 5.5,
+                "depth": 60.0
+            },
+            "hides": [
+                2395,
+                2427
+            ]
+        },
+        "123-s-loudoun-st": {
+            "name": "123 S Loudoun St",
+            "transform": {
+                "position": [
+                    -85.6,
+                    1.085,
+                    171.24
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.0,
+                "depth": 60.25
+            },
+            "hides": [
+                2427
+            ]
+        },
+        "119-s-loudoun-st": {
+            "name": "119 S Loudoun St",
+            "transform": {
+                "position": [
+                    -83.05,
+                    1.048,
+                    162.17
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.5,
+                "depth": 60.25
+            },
+            "hides": [
+                2427
+            ]
+        },
+        "146-n-loudoun-st": {
+            "name": "146 N Loudoun St",
+            "transform": {
+                "position": [
+                    86.23,
+                    1.056,
+                    -162.96
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 12.25,
+                "depth": 57.25
+            }
+        },
+        "163-n-loudoun-st": {
+            "name": "163 N Loudoun St",
+            "transform": {
+                "position": [
+                    29.45,
+                    1.393,
+                    -214.25
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 18.25,
+                "depth": 16.25
+            },
+            "hides": [
+                2389,
+                2419,
+                2421
+            ]
+        },
+        "39-w-piccadilly-st": {
+            "name": "39 W Piccadilly St",
+            "transform": {
+                "position": [
+                    -48.05,
+                    2.663,
+                    -274.8
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 4.75,
+                "depth": 20.0
+            },
+            "hides": [
+                2562
+            ]
+        },
+        "27-n-loudoun-st": {
+            "name": "27 N Loudoun St",
+            "transform": {
+                "position": [
+                    -12.67,
+                    1.02,
+                    -77.67
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 10.0,
+                "depth": 56.75
+            },
+            "hides": [
+                2373
+            ]
+        },
+        "179-n-loudoun-st": {
+            "name": "179 N Loudoun St",
+            "transform": {
+                "position": [
+                    53.85,
+                    1.207,
+                    -241.57
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.5,
+                "depth": 21.0
+            },
+            "hides": [
+                2422
+            ]
+        },
+        "6-s-loudoun-st": {
+            "name": "6 S Loudoun St",
+            "transform": {
+                "position": [
+                    18.54,
+                    0.135,
+                    30.42
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 11.25,
+                "depth": 35.75
+            },
+            "hides": [
+                2392,
+                2486
+            ]
+        },
+        "15-e-boscawen-st": {
+            "name": "15 E Boscawen St",
+            "transform": {
+                "position": [
+                    42.46,
+                    0.012,
+                    36.3
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 12.25,
+                "depth": 36.25
+            },
+            "hides": [
+                2486,
+                2757
+            ]
+        },
+        "119-n-loudoun-st": {
+            "name": "119 N Loudoun St",
+            "transform": {
+                "position": [
+                    -0.9,
+                    1.308,
+                    -134.15
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 23.25,
+                "depth": 26.25
+            },
+            "hides": [
+                2371
+            ]
+        },
+        "22-s-loudoun-st": {
+            "name": "22 S Loudoun St",
+            "transform": {
+                "position": [
+                    28.37,
+                    -0.171,
+                    60.06
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 16.5,
+                "depth": 71.25
+            }
+        },
+        "14-s-loudoun-st": {
+            "name": "14 S Loudoun St",
+            "transform": {
+                "position": [
+                    13.07,
+                    0.062,
+                    40.68
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 11.25,
+                "depth": 31.0
+            },
+            "hides": [
+                2392,
+                2424
+            ]
+        },
+        "19-s-cameron-st": {
+            "name": "19 S Cameron St",
+            "transform": {
+                "position": [
+                    82.01,
+                    -0.331,
+                    80.35
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 22.75,
+                "depth": 42.5
+            }
+        },
+        "109-n-loudoun-st": {
+            "name": "109 N Loudoun St",
+            "transform": {
+                "position": [
+                    -2.9,
+                    1.131,
+                    -110.01
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 17.75,
+                "depth": 56.25
+            },
+            "hides": [
+                2373
+            ]
+        },
+        "103-n-loudoun-st": {
+            "name": "103 N Loudoun St",
+            "transform": {
+                "position": [
+                    -7.72,
+                    1.054,
+                    -90.24
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 3.5,
+                "depth": 54.5
+            },
+            "hides": [
+                2373
+            ]
+        },
+        "39-e-piccadilly-st": {
+            "name": "39 E Piccadilly St",
+            "transform": {
+                "position": [
+                    161.48,
+                    1.332,
+                    -202.99
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 5.0,
+                "depth": 34.0
+            }
+        },
+        "28-s-braddock-st": {
+            "name": "28 S Braddock St",
+            "transform": {
+                "position": [
+                    -107.2,
+                    1.001,
+                    64.07
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 29.25,
+                "depth": 31.5
+            },
+            "hides": [
+                2385,
+                2404
+            ]
+        },
+        "37-e-piccadilly-st": {
+            "name": "37 E Piccadilly St",
+            "transform": {
+                "position": [
+                    155.4,
+                    1.282,
+                    -204.78
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 7.25,
+                "depth": 34.25
+            }
+        },
+        "17-s-loudoun-st": {
+            "name": "17 S Loudoun St",
+            "transform": {
+                "position": [
+                    -46.54,
+                    0.404,
+                    38.25
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 15.5,
+                "depth": 59.75
+            },
+            "hides": [
+                2381,
+                2563
+            ]
+        },
+        "21-n-loudoun-st": {
+            "name": "21 N Loudoun St",
+            "transform": {
+                "position": [
+                    -17.34,
+                    0.92,
+                    -62.0
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 6.75,
+                "depth": 56.75
+            },
+            "hides": [
+                2373,
+                2378
+            ]
+        },
+        "173-n-loudoun-st": {
+            "name": "173 N Loudoun St",
+            "transform": {
+                "position": [
+                    34.15,
+                    1.452,
+                    -236.8
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 10.5,
+                "depth": 56.25
+            },
+            "hides": [
+                2388,
+                2422
+            ]
+        },
+        "48-w-boscawen-st": {
+            "name": "48 W Boscawen St",
+            "transform": {
+                "position": [
+                    -109.82,
+                    1.285,
+                    -57.99
+                ],
+                "rotation": [
+                    0.0,
+                    -16.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.75,
+                "depth": 30.75
+            },
+            "hides": [
+                2383
+            ]
+        },
+        "38-w-boscawen-st": {
+            "name": "38 W Boscawen St",
+            "transform": {
+                "position": [
+                    -99.27,
+                    1.28,
+                    -54.85
+                ],
+                "rotation": [
+                    0.0,
+                    -16.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 12.5,
+                "depth": 31.0
+            },
+            "hides": [
+                2383,
+                2430
+            ]
+        },
+        "25-n-loudoun-st": {
+            "name": "25 N Loudoun St",
+            "transform": {
+                "position": [
+                    -15.21,
+                    0.959,
+                    -69.15
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 7.0,
+                "depth": 56.75
+            },
+            "hides": [
+                2373
+            ]
+        },
+        "117-s-loudoun-st": {
+            "name": "117 S Loudoun St",
+            "transform": {
+                "position": [
+                    -79.37,
+                    1.051,
+                    149.29
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 16.75,
+                "depth": 60.25
+            },
+            "hides": [
+                2426,
+                2427
+            ]
+        },
+        "134-n-loudoun-st": {
+            "name": "134 N Loudoun St",
+            "transform": {
+                "position": [
+                    79.98,
+                    1.152,
+                    -142.91
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.75,
+                "depth": 56.5
+            },
+            "hides": [
+                2760,
+                2761
+            ]
+        },
+        "25-w-boscawen-st": {
+            "name": "25 W Boscawen St",
+            "transform": {
+                "position": [
+                    -77.92,
+                    0.875,
+                    -3.31
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 14.0,
+                "depth": 19.5
+            },
+            "hides": [
+                2416
+            ]
+        },
+        "132-n-loudoun-st": {
+            "name": "132 N Loudoun St",
+            "transform": {
+                "position": [
+                    76.71,
+                    1.103,
+                    -135.29
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 6.0,
+                "depth": 54.5
+            },
+            "hides": [
+                2761,
+                2762
+            ]
+        },
+        "122-n-loudoun-st": {
+            "name": "122 N Loudoun St",
+            "transform": {
+                "position": [
+                    72.1,
+                    0.979,
+                    -116.84
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 7.5,
+                "depth": 56.0
+            },
+            "hides": [
+                2406,
+                2407,
+                2763,
+                2764
+            ]
+        },
+        "33-s-loudoun-st": {
+            "name": "33 S Loudoun St",
+            "transform": {
+                "position": [
+                    -55.3,
+                    0.574,
+                    68.07
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 8.75,
+                "depth": 60.0
+            },
+            "hides": [
+                2387,
+                2393
+            ]
+        },
+        "33-w-piccadilly-st": {
+            "name": "33 W Piccadilly St",
+            "transform": {
+                "position": [
+                    -37.75,
+                    2.419,
+                    -263.34
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 12.5,
+                "depth": 36.5
+            },
+            "hides": [
+                2562
+            ]
+        },
+        "119-s-cameron-st": {
+            "name": "119 S Cameron St",
+            "transform": {
+                "position": [
+                    41.32,
+                    0.466,
+                    197.21
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 18.25,
+                "depth": 54.25
+            }
+        },
+        "159-n-loudoun-st": {
+            "name": "159 N Loudoun St",
+            "transform": {
+                "position": [
+                    46.83,
+                    1.106,
+                    -200.88
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 3.0,
+                "depth": 11.75
+            },
+            "hides": [
+                2390,
+                2419
+            ]
+        },
+        "161-n-loudoun-st": {
+            "name": "161 N Loudoun St",
+            "transform": {
+                "position": [
+                    45.16,
+                    1.139,
+                    -206.66
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 6.75,
+                "depth": 18.25
+            },
+            "hides": [
+                2390
+            ]
+        },
+        "142-n-loudoun-st": {
+            "name": "142 N Loudoun St",
+            "transform": {
+                "position": [
+                    82.25,
+                    1.105,
+                    -150.7
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 6.25,
+                "depth": 56.5
+            },
+            "hides": [
+                2760
+            ]
+        },
+        "105-n-loudoun-st": {
+            "name": "105 N Loudoun St",
+            "transform": {
+                "position": [
+                    -6.7,
+                    1.08,
+                    -97.57
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 7.5,
+                "depth": 56.25
+            },
+            "hides": [
+                2373
+            ]
+        },
+        "131-n-loudoun-st": {
+            "name": "131 N Loudoun St",
+            "transform": {
+                "position": [
+                    17.29,
+                    1.184,
+                    -147.28
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 7.25,
+                "depth": 38.25
+            },
+            "hides": [
+                2419
+            ]
+        },
+        "124-s-braddock-st": {
+            "name": "124 S Braddock St",
+            "transform": {
+                "position": [
+                    -155.88,
+                    2.804,
+                    154.06
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.25,
+                "depth": 43.0
+            }
+        },
+        "112-n-braddock-st": {
+            "name": "112 N Braddock St",
+            "transform": {
+                "position": [
+                    -43.95,
+                    2.343,
+                    -194.52
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 29.0,
+                "depth": 58.0
+            },
+            "hides": [
+                2420
+            ]
+        },
+        "1-s-loudoun-st": {
+            "name": "1 S Loudoun St",
+            "transform": {
+                "position": [
+                    -23.95,
+                    0.275,
+                    4.15
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 12.75,
+                "depth": 35.5
+            },
+            "hides": [
+                2396
+            ]
+        },
+        "185-n-loudoun-st": {
+            "name": "185 N Loudoun St",
+            "transform": {
+                "position": [
+                    56.1,
+                    1.199,
+                    -249.63
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 6.75,
+                "depth": 21.0
+            },
+            "hides": [
+                2422
+            ]
+        },
+        "41-w-boscawen-st": {
+            "name": "41 W Boscawen St",
+            "transform": {
+                "position": [
+                    -118.51,
+                    1.126,
+                    -9.14
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 6.25,
+                "depth": 32.25
+            },
+            "hides": [
+                2416
+            ]
+        },
+        "45-w-boscawen-st": {
+            "name": "45 W Boscawen St",
+            "transform": {
+                "position": [
+                    -125.14,
+                    1.201,
+                    -11.0
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 7.75,
+                "depth": 32.75
+            },
+            "hides": [
+                2416
+            ]
+        },
+        "17-w-boscawen-st": {
+            "name": "17 W Boscawen St",
+            "transform": {
+                "position": [
+                    -57.3,
+                    0.53,
+                    -6.03
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 13.75,
+                "depth": 12.75
+            }
+        },
+        "125-s-cameron-st": {
+            "name": "125 S Cameron St",
+            "transform": {
+                "position": [
+                    48.23,
+                    0.36,
+                    217.16
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 16.25,
+                "depth": 29.5
+            }
+        },
+        "126-n-braddock-st": {
+            "name": "126 N Braddock St",
+            "transform": {
+                "position": [
+                    -48.8,
+                    2.378,
+                    -242.43
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 10.0,
+                "depth": 21.75
+            },
+            "hides": [
+                2561
+            ]
+        },
+        "132-n-braddock-st": {
+            "name": "132 N Braddock St",
+            "transform": {
+                "position": [
+                    -51.07,
+                    2.486,
+                    -256.75
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 16.25,
+                "depth": 9.25
+            },
+            "hides": [
+                2562
+            ]
+        },
+        "168-n-loudoun-st": {
+            "name": "168 N Loudoun St",
+            "transform": {
+                "position": [
+                    98.3,
+                    1.022,
+                    -203.88
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 15.75,
+                "depth": 57.25
+            },
+            "hides": [
+                2767
+            ]
+        },
+        "101-s-loudoun-st": {
+            "name": "101 S Loudoun St",
+            "transform": {
+                "position": [
+                    -68.05,
+                    0.788,
+                    111.18
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 8.25,
+                "depth": 60.25
+            },
+            "hides": [
+                2384
+            ]
+        },
+        "15-s-indian-aly": {
+            "name": "15 S Indian Aly",
+            "transform": {
+                "position": [
+                    -88.63,
+                    0.886,
+                    31.25
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 36.5,
+                "depth": 14.25
+            },
+            "hides": [
+                2416
+            ]
+        },
+        "20-w-cork-st": {
+            "name": "20 W Cork St",
+            "transform": {
+                "position": [
+                    -132.11,
+                    2.018,
+                    176.85
+                ],
+                "rotation": [
+                    0.0,
+                    -16.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 14.25,
+                "depth": 29.25
+            },
+            "hides": [
+                2386
+            ]
+        },
+        "19-e-boscawen-st": {
+            "name": "19 E Boscawen St",
+            "transform": {
+                "position": [
+                    53.08,
+                    -0.14,
+                    39.51
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.25,
+                "depth": 36.25
+            },
+            "hides": [
+                2757
+            ]
+        },
+        "110-n-braddock-st": {
+            "name": "110 N Braddock St",
+            "transform": {
+                "position": [
+                    -67.82,
+                    2.524,
+                    -181.71
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.0,
+                "depth": 20.0
+            },
+            "hides": [
+                2420,
+                2490
+            ]
+        },
+        "9-court-sq": {
+            "name": "9 Court Sq",
+            "transform": {
+                "position": [
+                    48.43,
+                    0.684,
+                    -24.22
+                ],
+                "rotation": [
+                    0.0,
+                    -16.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 62.5,
+                "depth": 21.5
+            },
+            "hides": [
+                2749,
+                2755
+            ]
+        },
+        "11-s-cameron-st": {
+            "name": "11 S Cameron St",
+            "transform": {
+                "position": [
+                    97.67,
+                    -0.784,
+                    67.99
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.75,
+                "depth": 19.5
+            },
+            "hides": [
+                2724
+            ]
+        },
+        "25-e-boscawen-st": {
+            "name": "25 E Boscawen St",
+            "transform": {
+                "position": [
+                    74.92,
+                    -0.065,
+                    30.11
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 5.0,
+                "depth": 3.5
+            },
+            "hides": [
+                2757
+            ]
+        },
+        "33-e-boscawen-st": {
+            "name": "33 E Boscawen St",
+            "transform": {
+                "position": [
+                    88.67,
+                    -0.205,
+                    45.9
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 21.5,
+                "depth": 27.5
+            },
+            "hides": [
+                2757
+            ]
+        },
+        "139-n-loudoun-st": {
+            "name": "139 N Loudoun St",
+            "transform": {
+                "position": [
+                    14.88,
+                    1.491,
+                    -171.65
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 17.0,
+                "depth": 56.75
+            },
+            "hides": [
+                2419
+            ]
+        },
+        "15-n-cameron-st": {
+            "name": "15 N Cameron St",
+            "transform": {
+                "position": [
+                    112.76,
+                    0.687,
+                    -2.38
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 58.75,
+                "depth": 30.25
+            },
+            "hides": [
+                2568
+            ]
+        },
+        "104-n-braddock-st": {
+            "name": "104 N Braddock St",
+            "transform": {
+                "position": [
+                    -74.14,
+                    2.286,
+                    -166.29
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 22.5,
+                "depth": 16.75
+            },
+            "hides": [
+                2349,
+                2490
+            ]
+        },
+        "116-s-loudoun-st": {
+            "name": "116 S Loudoun St",
+            "transform": {
+                "position": [
+                    -19.66,
+                    0.919,
+                    186.05
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 76.25,
+                "depth": 49.75
+            },
+            "hides": [
+                2353,
+                2354,
+                2355,
+                2356,
+                2357,
+                2358,
+                2359,
+                2360,
+                2361,
+                2362,
+                2370
+            ]
+        },
+        "28-s-loudoun-st": {
+            "name": "28 S Loudoun St",
+            "transform": {
+                "position": [
+                    1.78,
+                    0.409,
+                    77.51
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 31.5,
+                "depth": 30.0
+            },
+            "hides": [
+                2400,
+                2401
+            ]
+        },
+        "26-w-boscawen-st": {
+            "name": "26 W Boscawen St",
+            "transform": {
+                "position": [
+                    -73.53,
+                    1.099,
+                    -56.42
+                ],
+                "rotation": [
+                    0.0,
+                    -16.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 35.5,
+                "depth": 49.0
+            },
+            "hides": [
+                2382,
+                2429,
+                2430
+            ]
+        },
+        "131-s-cameron-st": {
+            "name": "131 S Cameron St",
+            "transform": {
+                "position": [
+                    43.14,
+                    0.44,
+                    234.54
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 20.0,
+                "depth": 29.5
+            },
+            "hides": [
+                2363
+            ]
+        },
+        "22-e-cork-st": {
+            "name": "22 E Cork St",
+            "transform": {
+                "position": [
+                    22.57,
+                    0.69,
+                    223.55
+                ],
+                "rotation": [
+                    0.0,
+                    -16.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 16.0,
+                "depth": 29.0
+            },
+            "hides": [
+                2363,
+                2364
+            ]
+        },
+        "118-n-loudoun-st": {
+            "name": "118 N Loudoun St",
+            "transform": {
+                "position": [
+                    69.15,
+                    0.935,
+                    -107.19
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 11.75,
+                "depth": 55.75
+            },
+            "hides": [
+                2407,
+                2592,
+                2764,
+                2765
+            ]
+        },
+        "27-s-cameron-st": {
+            "name": "27 S Cameron St",
+            "transform": {
+                "position": [
+                    55.56,
+                    0.017,
+                    97.42
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 23.75,
+                "depth": 83.5
+            }
+        },
+        "186-n-loudoun-st": {
+            "name": "186 N Loudoun St",
+            "transform": {
+                "position": [
+                    108.25,
+                    1.112,
+                    -223.63
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 25.25,
+                "depth": 65.5
+            },
+            "hides": [
+                2595
+            ]
+        },
+        "120-n-braddock-st": {
+            "name": "120 N Braddock St",
+            "transform": {
+                "position": [
+                    -36.33,
+                    2.316,
+                    -220.51
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 24.75,
+                "depth": 58.25
+            },
+            "hides": [
+                2528
+            ]
+        },
+        "111-s-loudoun-st": {
+            "name": "111 S Loudoun St",
+            "transform": {
+                "position": [
+                    -75.72,
+                    0.974,
+                    136.84
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 8.5,
+                "depth": 60.25
+            },
+            "hides": [
+                2417
+            ]
+        },
+        "156-n-loudoun-st": {
+            "name": "156 N Loudoun St",
+            "transform": {
+                "position": [
+                    92.07,
+                    0.995,
+                    -182.0
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 9.0,
+                "depth": 57.75
+            }
+        },
+        "37-e-boscawen-st": {
+            "name": "37 E Boscawen St",
+            "transform": {
+                "position": [
+                    107.18,
+                    -0.215,
+                    45.66
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 13.75,
+                "depth": 16.5
+            },
+            "hides": [
+                2757
+            ]
+        },
+        "2-s-loudoun-st": {
+            "name": "2 S Loudoun St",
+            "transform": {
+                "position": [
+                    22.35,
+                    0.01,
+                    18.27
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 13.0,
+                "depth": 36.25
+            },
+            "hides": [
+                2391
+            ]
+        },
+        "121-n-loudoun-st": {
+            "name": "121 N Loudoun St",
+            "transform": {
+                "position": [
+                    22.68,
+                    0.73,
+                    -132.12
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 17.75,
+                "depth": 20.0
+            },
+            "hides": [
+                2371
+            ]
+        },
+        "27-w-boscawen-st": {
+            "name": "27 W Boscawen St",
+            "transform": {
+                "position": [
+                    -94.74,
+                    0.9,
+                    14.79
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 5.0,
+                "depth": 63.75
+            },
+            "hides": [
+                2416
+            ]
+        },
+        "116-s-braddock-st": {
+            "name": "116 S Braddock St",
+            "transform": {
+                "position": [
+                    -145.07,
+                    2.218,
+                    143.98
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 15.75,
+                "depth": 58.0
+            }
+        },
+        "39-s-loudoun-st": {
+            "name": "39 S Loudoun St",
+            "transform": {
+                "position": [
+                    -57.92,
+                    0.624,
+                    76.85
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 8.75,
+                "depth": 60.0
+            },
+            "hides": [
+                2393,
+                2398
+            ]
+        },
+        "116-n-loudoun-st": {
+            "name": "116 N Loudoun St",
+            "transform": {
+                "position": [
+                    65.56,
+                    0.878,
+                    -95.35
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 12.5,
+                "depth": 55.5
+            },
+            "hides": [
+                2592,
+                2765
+            ]
+        },
+        "25-w-piccadilly-st": {
+            "name": "25 W Piccadilly St",
+            "transform": {
+                "position": [
+                    -15.62,
+                    2.249,
+                    -251.21
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 36.0,
+                "depth": 45.75
+            },
+            "hides": [
+                2487
+            ]
+        },
+        "frederick-county-courthouse": {
+            "name": "Frederick County Courthouse",
+            "asset": "frederick-county-courthouse",
+            "transform": {
+                "position": [
+                    67.5,
+                    1.268,
+                    -36.0
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ],
+                "scale": 1.2234
+            },
+            "pad": {
+                "width": 17.5,
+                "depth": 30.5
+            },
+            "hides": [
+                2749
+            ]
+        },
+        "20-s-braddock-st": {
+            "name": "20 S Braddock St",
+            "transform": {
+                "position": [
+                    -135.86,
+                    1.489,
+                    33.49
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 8.75,
+                "depth": 12.5
+            },
+            "hides": [
+                2416
+            ]
+        },
+        "18-w-boscawen-st": {
+            "name": "18 W Boscawen St",
+            "transform": {
+                "position": [
+                    -47.26,
+                    0.577,
+                    -24.33
+                ],
+                "rotation": [
+                    0.0,
+                    -16.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 21.0,
+                "depth": 8.5
+            },
+            "hides": [
+                2373
+            ]
+        },
+        "31-w-boscawen-st": {
+            "name": "31 W Boscawen St",
+            "transform": {
+                "position": [
+                    -101.99,
+                    0.873,
+                    12.74
+                ],
+                "rotation": [
+                    0.0,
+                    163.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 7.25,
+                "depth": 64.75
+            },
+            "hides": [
+                2416
+            ]
+        },
+        "8-w-cork-st": {
+            "name": "8 W Cork St",
+            "transform": {
+                "position": [
+                    -85.19,
+                    1.753,
+                    199.62
+                ],
+                "rotation": [
+                    0.0,
+                    -16.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 14.75,
+                "depth": 10.25
+            },
+            "hides": [
+                2395
+            ]
+        },
+        "30-n-braddock-st": {
+            "name": "30 N Braddock St",
+            "transform": {
+                "position": [
+                    -67.37,
+                    1.769,
+                    -116.25
+                ],
+                "rotation": [
+                    0.0,
+                    -106.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 68.75,
+                "depth": 58.0
+            },
+            "hides": [
+                2349
+            ]
+        },
+        "26-w-cork-st": {
+            "name": "26 W Cork St",
+            "transform": {
+                "position": [
+                    -105.66,
+                    1.864,
+                    193.54
+                ],
+                "rotation": [
+                    0.0,
+                    -16.3,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 27.75,
+                "depth": 9.75
+            }
+        },
+        "127-n-cameron-st": {
+            "name": "127 N Cameron St",
+            "transform": {
+                "position": [
+                    147.4,
+                    1.289,
+                    -166.05
+                ],
+                "rotation": [
+                    0.0,
+                    73.7,
+                    0.0
+                ]
+            },
+            "pad": {
+                "width": 16.0,
+                "depth": 56.75
+            },
+            "hides": [
+                2736
+            ]
+        }
+    }
+}
