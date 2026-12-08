@@ -35,11 +35,21 @@ if (off.length) visitor.allow(Object.fromEntries(off.map((name) => [name, false]
 engine.start()
 Object.assign(window, { engine })
 
-// ?vr stands you in the scene in a headset at a tap or a click on the view: a browser opens one only in answer to
-// one. The wrist look is logged, for checking it in a headset's browser from its remote console.
+// ?vr stands you in the scene in a headset as a tap or a click anywhere is let go: a browser opens one only in answer to
+// one. If it can't, the page says why. The wrist look is logged, for checking it in a headset's browser from its remote
+// console.
 if (query.has('vr')) {
-    canvas.addEventListener('click', () => void engine.enterHeadset())
+    window.addEventListener('pointerup', () => void enterHeadset(), { capture: true })
     visitor.onWristLook = () => console.info('Wrist look')
+}
+
+async function enterHeadset() {
+    if (engine.renderer.xr.isPresenting) return
+    if (!(await engine.headsetAvailable())) {
+        status.textContent = "This browser can't open a headset"
+        return
+    }
+    status.textContent = (await engine.enterHeadset()) ? '' : "The headset didn't open; see the console for why"
 }
 
 // As in Studio, F switches between walking and flying, and O goes in and out of airplane mode. An Experience switches
