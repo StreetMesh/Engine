@@ -15,6 +15,10 @@ Engine refuses any whose bytes don't hash to the name they were pinned by.
   on or off, and chooses whether empty plots clear the map.
 - **Models:** every level of detail a model pins, coarsest first, switching by geometric error as Studio does.
 - **Sky:** daylight at an hour in a kind of weather, with Studio's light and fog, or a flat colour.
+- **Rain and snow** (`src/weather/`): Studio's, falling round the eye and landing on every model's roofs or the
+  ground, never inside. Snow builds up on the models' open, flat faces and on the ground while it falls and melts with
+  the daylight after; rain wets the ground. `engine.snowfall.hold(amount)` keeps an amount of snow lying, from 0 to 1,
+  such as for a scene that opens already snowy, and `release()` hands it back to the weather.
 - **Arriving:** the visitor starts at the scene's `arrive_at` spawn, facing its front: walking, at eye height on the
   first surface below it, or flying or in airplane mode at its height. With no spawn, they arrive flying at the origin.
 - **Walking and flying:** Studio's controls and tuning (`src/visitor/`). W A S D move, Q and E go down and up, Shift
@@ -38,7 +42,7 @@ Engine refuses any whose bytes don't hash to the name they were pinned by.
 It renders as Studio did on three.js r147, so the two match: colours as written and light in r147's units. Retuning
 for physically based light is a later, deliberate step.
 
-Not yet: lit windows, rain and snow, scripts.
+Not yet: scripts.
 
 ## Running it
 
@@ -52,9 +56,10 @@ npm run check     # types
 ```
 
 The dev page takes `?experience=` (a folder under `examples/`), `?scene=`, and `?from=x,y,z&at=x,y,z` to fly the
-camera somewhere, looking at a point, for a screenshot; `?off=teleport,zoom` switches abilities off, and `?vr` enters
-a headset at a tap or a click on the view. F and O, as in Studio, switch between walking, flying and airplane mode;
-the page shows no buttons or hints, which are an Experience's to add.
+camera somewhere, looking at a point, for a screenshot; `?hour=12&weather=snow` shows another time and weather, and
+`?snow=0.6` holds that much snow lying; `?off=teleport,zoom` switches abilities off, and `?vr` enters a headset at a
+tap or a click. F and O, as in Studio, switch between walking, flying and airplane mode; the page shows no buttons or
+hints, which are an Experience's to add.
 
 A Quest pauses a page while the headset isn't worn, so nothing draws until it's put on.
 

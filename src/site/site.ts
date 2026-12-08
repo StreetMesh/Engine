@@ -9,14 +9,28 @@ import type { Area } from '../sky.ts'
 import { applyTransform, type Entity } from '../world.ts'
 import { Ground, type Pad } from './ground.ts'
 import { buildingBlocks, paintMap } from './map.ts'
+import type { Snowfall } from '../weather/snow-cover.ts'
 import { groundMeshes } from './scenery.ts'
 
 const DEGREE = Math.PI / 180
+// The planned area reaches this far past every placement, from a square this far round the middle, in whole steps.
+const PLANNED_MARGIN_M = 60
+const PLANNED_STEP_M = 50
+const STARTING_HALF_M = 100
 
-// Builds the Site under its entity's object, keeping its ground on the entity for the visitor to stand on, and returns
-// the area its placements cover, for the sky to frame. The map's blocks are scenery, as in Studio's Site editor: nothing
-// stands on them, bumps into them or lands on them.
-export async function standSite(entity: Entity, world: World<Entity>, files: PinnedFiles, maxTexture: number): Promise<Area> {
+// The area a Site's placements are planned over, in its own metres: x from west to east, z from north to south.
+export interface PlanArea {
+    west: number
+    east: number
+    north: number
+    south: number
+}
+
+// Builds the Site under its entity's object, keeping its ground on the entity for the visitor to stand on and its
+// planned area for the rain to fall over, and returns the area its placements cover, for the sky to frame. The map's
+// blocks are scenery, as in Studio's Site editor: nothing stands on them, bumps into them or lands on them.
+// snowfall: the snow lying on its ground.
+export async function standSite(entity: Entity, world: World<Entity>, files: PinnedFiles, maxTexture: number, snowfall: Snowfall): Promise<Area> {
     const { asset, object3d } = entity
     const options = { terrain: true, map: true, empty_plots: 'clear', ...entity.site }
     const [siteFile] = asset!.files
@@ -33,8 +47,9 @@ export async function standSite(entity: Entity, world: World<Entity>, files: Pin
 
     const map = options.map && site.map ? await files.json<SiteMap>(site.map) : null
     const painted = map ? { texture: paintMap(map, maxTexture), size: map.size } : null
-    if (options.terrain) object3d!.add(...groundMeshes(ground, painted))
+    if (options.terrain) object3d!.add(...groundMeshes(ground, painted, snowfall))
     world.addComponent(entity, 'ground', ground)
+    world.addComponent(entity, 'plan', plannedArea(Object.values(site.placements)))
     if (map) {
         object3d!.add(buildingBlocks(map, ground, new Set(standing.flatMap(([, placement]) => placement.hides ?? []))))
     }
@@ -48,6 +63,27 @@ export async function standSite(entity: Entity, world: World<Entity>, files: Pin
     }
 
     return areaOf(Object.values(site.placements), object3d!)
+}
+
+// As Studio's Site editor spreads its planned ground over the plots (resources/js/site/site-frame.js), with a
+// placement that has no pad, such as a prop, reaching only the margin past its middle.
+export function plannedArea(placements: Placement[]): PlanArea {
+    const area = { west: -STARTING_HALF_M, east: STARTING_HALF_M, north: -STARTING_HALF_M, south: STARTING_HALF_M }
+    for (const { transform, pad } of placements) {
+        const [x, , z] = transform.position ?? [0, 0, 0]
+        // Half the diagonal covers a pad however it's turned.
+        const reach = (pad ? Math.hypot(pad.width, pad.depth) / 2 : 0) + PLANNED_MARGIN_M
+        area.west = Math.min(area.west, x - reach)
+        area.east = Math.max(area.east, x + reach)
+        area.north = Math.min(area.north, z - reach)
+        area.south = Math.max(area.south, z + reach)
+    }
+    return {
+        west: Math.floor(area.west / PLANNED_STEP_M) * PLANNED_STEP_M,
+        east: Math.ceil(area.east / PLANNED_STEP_M) * PLANNED_STEP_M,
+        north: Math.floor(area.north / PLANNED_STEP_M) * PLANNED_STEP_M,
+        south: Math.ceil(area.south / PLANNED_STEP_M) * PLANNED_STEP_M,
+    }
 }
 
 function padOf(placement: Placement): Pad[] {

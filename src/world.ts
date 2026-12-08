@@ -4,6 +4,7 @@ import { World } from 'miniplex'
 import * as THREE from 'three'
 import type { Asset, EnvironmentComponent, ModelComponent, SiteComponent, SpawnComponent, Transform } from './formats.ts'
 import type { Ground } from './site/ground.ts'
+import type { PlanArea } from './site/site.ts'
 
 export interface Entity {
     id: string
@@ -23,6 +24,8 @@ export interface Entity {
     levels?: { loaded: Map<number, THREE.Object3D>; shown: number | null }
     // A Site's ground, in its own frame.
     ground?: Ground
+    // The area a Site's placements are planned over, in its own frame, which the rain finds roofs across.
+    plan?: PlanArea
     // A model's window glass, which glows as the sky darkens.
     windowGlass?: THREE.MeshStandardMaterial[]
 }

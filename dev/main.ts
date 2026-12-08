@@ -22,6 +22,9 @@ fit()
 try {
     await engine.open(`/examples/${experience}/`, scene)
     if (hour !== null) engine.setEnvironment({ sky: 'daylight', hour: Number(hour), weather: (query.get('weather') ?? 'clear') as Weather })
+    // ?snow=0.6 holds that much snow lying, from 0 to 1, as an Experience can, such as for a screenshot.
+    const snow = query.get('snow')
+    if (snow !== null) engine.snowfall.hold(Number(snow))
 } catch (failure) {
     status.textContent = failure instanceof Error ? failure.message : String(failure)
     throw failure

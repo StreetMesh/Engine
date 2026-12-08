@@ -14,6 +14,8 @@ import { standSite } from './site/site.ts'
 import { HORIZON_M } from './site/scenery.ts'
 import { Sky } from './sky.ts'
 import { Visitor } from './visitor/visitor.ts'
+import type { Snowfall } from './weather/snow-cover.ts'
+import { WeatherEffects } from './weather/weather.ts'
 import { applyTransform, createWorld, type Entity } from './world.ts'
 
 THREE.ColorManagement.enabled = false
@@ -26,6 +28,7 @@ export class Engine {
     // Whoever the camera is: where they arrive and how they get about.
     readonly visitor: Visitor
     private readonly sky = new Sky(this.scene)
+    private readonly weather = new WeatherEffects(this.scene, this.world, this.sky)
     private files: PinnedFiles | null = null
     private readonly onFrame = new Set<(seconds: number) => void>()
 
@@ -46,12 +49,13 @@ export class Engine {
         const [lock, file] = await Promise.all([this.files.plain<AssetsLock>('assets.lock.json'), this.files.plain<Scene>(scene)])
 
         const entities = this.addEntities(file, lock)
-        const environment = entities.find((entity) => entity.environment)?.environment
-        this.sky.set(environment ?? { sky: 'daylight', hour: 12, weather: 'clear' })
+        const environment = entities.find((entity) => entity.environment)?.environment ?? { sky: 'daylight', hour: 12, weather: 'clear' }
+        this.sky.set(environment)
 
         for (const entity of entities.filter((each) => each.site)) {
-            this.sky.fit(await standSite(entity, this.world, this.files, this.renderer.capabilities.maxTextureSize))
+            this.sky.fit(await standSite(entity, this.world, this.files, this.renderer.capabilities.maxTextureSize, this.snowfall))
         }
+        this.weather.set(environment)
         this.visitor.standOnSite()
         const spawn = entities.find((entity) => entity.id === file.arrive_at)
         this.visitor.arrive(spawn?.object3d ?? null, spawn?.spawn?.mode)
@@ -64,14 +68,23 @@ export class Engine {
                 lightWindows(entity.windowGlass ?? [], this.sky.windows)
                 this.reshadow()
                 this.visitor.modelsChanged()
+                this.weather.modelsChanged()
             }
             loadModel(entity, this.files, arrived).catch((failure) => console.error(`${entity.id} didn't load`, failure))
         }
     }
 
-    // Changes the sky as the scene runs, such as to another hour or kind of weather, and every window's glow with it.
+    // The snow lying on the scene. It builds up while snow falls and melts with the daylight after; an Experience can
+    // hold(amount) it instead, from 0 to 1, such as to open already snowy, and release() it to the weather again.
+    get snowfall(): Snowfall {
+        return this.weather.snowfall
+    }
+
+    // Changes the sky as the scene runs, such as to another hour or kind of weather, and every window's glow and the
+    // rain or snow with it.
     setEnvironment(environment: EnvironmentComponent): void {
         this.sky.set(environment)
+        this.weather.set(environment)
         for (const entity of this.world.with('windowGlass')) lightWindows(entity.windowGlass, this.sky.windows)
         this.reshadow()
     }
@@ -89,6 +102,7 @@ export class Engine {
             this.visitor.update(seconds)
             for (const step of this.onFrame) step(seconds)
             if (showLevels(this.world, this.camera, pixelAngle(this.camera, this.renderer))) this.reshadow()
+            this.weather.update(seconds, this.camera)
             this.renderer.render(this.scene, this.camera)
         })
     }
