@@ -56,6 +56,7 @@ npm install
 node scripts/collect-assets.mjs <Studio's storage/app/public/assets> examples/old-town-mall
 npm run dev       # opens /dev/, the Old Town Mall, at http://localhost:5199/dev/
 npm run quest     # with a Quest plugged in by USB: opens the dev page on it, entering the headset at a tap
+npm run quest -- hour=20 weather=snow snow=0.6   # the same, with any of the dev page's options
 npm test
 npm run check     # types
 ```

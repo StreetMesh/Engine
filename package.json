@@ -17,7 +17,7 @@
         "test": "vitest run",
         "check": "tsc --noEmit",
         "smoke:headset": "node scripts/headset-smoke.mjs",
-        "quest": "sh scripts/quest.sh"
+        "quest": "node scripts/quest.mjs"
     },
     "dependencies": {
         "miniplex": "2.0.0",
