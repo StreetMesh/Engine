@@ -3,6 +3,7 @@
 // It renders as Studio's viewers did on three.js r147, so what Studio shows and what the Engine shows match: colours
 // are taken as written (no colour management) and output as sRGB, and light intensities are scaled to r147's legacy
 // units (sky.ts). Retuning to physically based light is a separate, deliberate step.
+import './legacy-look.ts'
 import type { World } from 'miniplex'
 import * as THREE from 'three'
 import { PinnedFiles } from './assets.ts'
@@ -17,8 +18,6 @@ import { Visitor } from './visitor/visitor.ts'
 import type { Snowfall } from './weather/snow-cover.ts'
 import { WeatherEffects } from './weather/weather.ts'
 import { applyTransform, createWorld, type Entity } from './world.ts'
-
-THREE.ColorManagement.enabled = false
 
 export class Engine {
     readonly renderer: THREE.WebGLRenderer

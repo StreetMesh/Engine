@@ -3,6 +3,7 @@
 // One amount, 0 to 1, drives both. Coverage leads depth: the snow arrives as a dusting in patches, covers everything by
 // about a quarter of the way, and only then thickens. The patches come from noise in world space, so they run smoothly
 // across triangles instead of showing their shapes. Ported from Studio's resources/js/snow-cover.js, with its tuning.
+import '../legacy-look.ts'
 import * as THREE from 'three'
 import type { Weather } from '../formats.ts'
 import { heightAbove, type WorldTriangle } from '../visitor/triangles.ts'

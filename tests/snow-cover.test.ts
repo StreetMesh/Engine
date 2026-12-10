@@ -138,3 +138,9 @@ it('a model makes its snow only once snow lies on it while it shows, and never t
     cover.update(true)
     expect(cover.object.visible).toBe(false)
 })
+
+it('keeps the snow the colour it was written as, whatever loads first', async () => {
+    const { SNOW_COLOUR } = await import('../src/weather/snow-cover.ts')
+    expect(SNOW_COLOUR.getHex()).toBe(0xf5f8ff)
+    expect(SNOW_COLOUR.r).toBeCloseTo(0xf5 / 255, 6)
+})
