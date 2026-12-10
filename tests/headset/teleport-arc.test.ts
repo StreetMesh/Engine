@@ -37,7 +37,7 @@ it('floors and gentle roofs can be stood on, walls and steep roofs cannot', () =
 })
 
 it('a throw comes down where it passes through rising ground, not where level ground would be', () => {
-    // A hillside rising one metre for every two eastward.
+    // A hillside rising one meter for every two eastward.
     const hill = { heightAt: (x: number) => x / 2, normalAt: () => ({ x: -0.447, y: 0.894, z: 0 }) }
     const hit = groundHit({ x: 9, y: 6, z: 0 }, { x: 11, y: 4, z: 0 }, hill)!
     expect(Math.abs(hit.point.x - 10) < 1e-9 && Math.abs(hit.point.y - 5) < 1e-9, 'where the path meets the slope').toBe(true)

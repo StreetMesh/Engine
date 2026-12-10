@@ -5,7 +5,7 @@ import { Body, EYE_HEIGHT_M } from '../src/visitor/body.ts'
 import { Obstacles, Solid } from '../src/visitor/obstacles.ts'
 import { worldTriangles, type WorldTriangle } from '../src/visitor/triangles.ts'
 
-// A box standing on the ground, centred at x, z.
+// A box standing on the ground, centerd at x, z.
 function box(width: number, height: number, depth: number, x = 0, z = 0): WorldTriangle[] {
     const mesh = new Mesh(new BoxGeometry(width, height, depth))
     mesh.position.set(x, height / 2, z)
@@ -25,7 +25,7 @@ it('flying into a building stops at its wall', () => {
     expect(eye.z, `stopped at ${eye.z}`).toBeGreaterThanOrEqual(5.29)
 })
 
-it('a walker stands on the ground and walks up a kerb', () => {
+it('a walker stands on the ground and walks up a curb', () => {
     const body = bodyAmong(box(4, 0.3, 4, 0, -4))
     const eye = new Vector3(0, EYE_HEIGHT_M, 0)
     body.move(eye, new Vector3(0, 0, -4), 0.1, true)
@@ -77,7 +77,7 @@ it('a walker set down lands at once on the roof under them, or else the ground',
     expect(body.falling).toBe(0)
 })
 
-it('a walker jumps about a metre from the ground, comes back down, and cannot jump in mid-air', () => {
+it('a walker jumps about a meter from the ground, comes back down, and cannot jump in mid-air', () => {
     const body = new Body()
     const eye = new Vector3(0, EYE_HEIGHT_M, 0)
     body.move(eye, new Vector3(), 1 / 60, true)
@@ -111,7 +111,7 @@ it('a body is stopped by whichever building it meets, each filed on its own', ()
     expect(eye.z, `stopped at ${eye.z}`).toBeGreaterThanOrEqual(5.29)
 })
 
-it("finds a wall in a headset's step, and nothing past the stride or over a kerb", () => {
+it("finds a wall in a headset's step, and nothing past the stride or over a curb", () => {
     const obstacles = new Obstacles([new Solid(box(4, 3, 1, 0, -1)), new Solid(box(4, 0.3, 4, 10, 0))])
     const chest = (x: number) => new Ray(new Vector3(x, 1.2, 0), new Vector3(0, 0, -1))
     expect(obstacles.firstAlong(chest(0), 0.8)).toBeCloseTo(0.5, 9)

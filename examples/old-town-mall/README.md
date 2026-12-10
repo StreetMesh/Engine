@@ -14,7 +14,7 @@ Site editor's own rules, so they match what the editor shows.
 - Each plot stands at the level Studio cuts its pad at, from −0.784 m to 2.804 m. The courthouse's is 1.268 m.
 - The courthouse's plot shows the model at all of the most that fits it, so its scale is 1.2234: the plot is 17.5 m
   by 30.5 m and the model 13.9 m by 24.93 m, and its depth fills the plot first.
-- The Site had no start view, so `mall` puts visitors on North Loudoun Street's centreline level with the courthouse,
+- The Site had no start view, so `mall` puts visitors on North Loudoun Street's centerline level with the courthouse,
   facing it, and `overlook` is a view from above.
 
 The Site version is here so the example can be read whole. In a real Experience `assets/` isn't in git, and the

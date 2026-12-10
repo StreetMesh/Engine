@@ -1,7 +1,7 @@
 // The ground under a Site: its measured square of heights, eased towards the edges to the level beyond and level from
 // there to the horizon, with a pad cut for each placement that has one, sloping back to the ground around it. A pad's
 // level is its placement's height, which the Site file has already worked out, so the Engine never needs Studio's rules
-// for levelling a plot. The easing and the slopes are Studio's (resources/js/site/terrain.js), so the ground matches
+// for leveling a plot. The easing and the slopes are Studio's (resources/js/site/terrain.js), so the ground matches
 // what its Site editor shows: tests/ground.test.ts pins both to the same numbers.
 import * as THREE from 'three'
 
@@ -32,7 +32,7 @@ export class Ground {
     readonly highest: number
     private readonly pads: (Pad & { reach: number })[]
 
-    // heights: samples × samples, row by row from the north-west corner; size: metres across; null heights is flat.
+    // heights: samples × samples, row by row from the north-west corner; size: meters across; null heights is flat.
     constructor(
         readonly heights: Float32Array | null,
         readonly size: number,
@@ -96,7 +96,7 @@ export class Ground {
         return null
     }
 
-    // Halves the stretch of ray the ground crosses until the crossing is found to a centimetre.
+    // Halves the stretch of ray the ground crosses until the crossing is found to a centimeter.
     private homeIn(ray: THREE.Ray, above: number, below: number): THREE.Vector3 {
         const point = new THREE.Vector3()
         while (below - above > 0.01) {

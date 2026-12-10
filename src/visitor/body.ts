@@ -1,5 +1,5 @@
 // The visitor as something solid. Flying, it's a ball at the eye that models stop. Walking, it's a person: eyes at
-// standing height, feet on the ground or on whatever floor is under them, stepping up kerbs and stairs, jumping,
+// standing height, feet on the ground or on whatever floor is under them, stepping up curbs and stairs, jumping,
 // falling off anything higher, and stopped by walls at the knees and the head. Ported from Studio's
 // resources/js/site/body.js. It knows nothing of keys or pointers, so a headset's locomotion can move it too.
 import * as THREE from 'three'

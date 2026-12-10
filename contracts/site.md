@@ -52,12 +52,12 @@ levels a plot.
 
 ### Terrain
 
-A square of heights centred on the Site's middle.
+A square of heights centerd on the Site's middle.
 
 | Field | What it is |
 |---|---|
-| `sha256`, `bytes` | The file holding them: `samples × samples` little-endian 32-bit floats, row by row from the north-west corner, west to east in a row and north to south row by row, each in metres above the Site's middle |
-| `size` | Metres from one side of the square to the other |
+| `sha256`, `bytes` | The file holding them: `samples × samples` little-endian 32-bit floats, row by row from the north-west corner, west to east in a row and north to south row by row, each in meters above the Site's middle |
+| `size` | Meters from one side of the square to the other |
 | `samples` | Heights to a side |
 | `attribution` | Credit the elevation data asks for, naming the sources actually used. Terrain Tiles names each tile's sources in its `x-amz-meta-x-imagery-sources` header, and Tilezen's [attribution list](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) gives each source's line: in the United States, `3DEP data courtesy of the U.S. Geological Survey` |
 
@@ -70,8 +70,8 @@ The streets, paths, railways, water and buildings around the Site, drawn as simp
 
 | Field | What it is |
 |---|---|
-| `sha256`, `bytes` | The file holding them: JSON, in the Site's metres, as Studio's survey writes it |
-| `attribution`, `licence` | What the map data's licence asks for, and its SPDX identifier |
+| `sha256`, `bytes` | The file holding them: JSON, in the Site's meters, as Studio's survey writes it |
+| `attribution`, `licence` | What the map data's license asks for, and its SPDX identifier |
 
 The map is one way to show the Site's surroundings. Studio's Site editor may later dress them with textures instead;
 that's the Site's business, and a scene still only turns its map on or off.
@@ -83,9 +83,9 @@ that's the Site's business, and a scene still only turns its map on or off.
 | Field | Required | What it is |
 |---|---|---|
 | `name` | no | A label for people: a plot's name, such as an address |
-| `asset` | no | A key in this Site's `assets`. Absent, it's an empty plot: ground set aside for a building not modelled yet |
+| `asset` | no | A key in this Site's `assets`. Absent, it's an empty plot: ground set aside for a building not modeled yet |
 | `transform` | yes | Where it stands, as a scene's `transform` |
-| `pad` | no | Ground set aside for it: a level rectangle `width` across its front and `depth` front to back, centred on it, turned with it, and cut into the terrain at the placement's height, sloping back to the ground around it over 12 m |
+| `pad` | no | Ground set aside for it: a level rectangle `width` across its front and `depth` front to back, centerd on it, turned with it, and cut into the terrain at the placement's height, sloping back to the ground around it over 12 m |
 | `hides` | no | The map's buildings it stands in for, by their place in the map's list |
 
 An empty plot has a pad and hides the map's buildings under it, as Studio's Site editor shows it. Whoever places the

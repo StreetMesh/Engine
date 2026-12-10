@@ -1,6 +1,6 @@
 // What stands around a Site, from its map file: streets, paths, railways and water painted onto the ground, and each
 // building a plain block at its mapped height, so a place can be read at a glance. Ported from Studio's
-// resources/js/site/surroundings.js, with its colours. Which buildings a placement stands in for is already in the
+// resources/js/site/surroundings.js, with its colors. Which buildings a placement stands in for is already in the
 // Site file (`hides`), so the Engine leaves those out without working out any overlaps.
 import * as THREE from 'three'
 import type { SiteMap } from '../formats.ts'

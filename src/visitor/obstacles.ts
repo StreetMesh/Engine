@@ -20,16 +20,16 @@ export class Obstacles {
 
     // Moves a ball of this radius out of every face it's sunk into. Kept level, it's only pushed sideways: a wall
     // stops it, but a floor or a roof is left to the body's footing.
-    pushOut(centre: THREE.Vector3, radius: number, { level = false } = {}): void {
+    pushOut(center: THREE.Vector3, radius: number, { level = false } = {}): void {
         const closest = new THREE.Vector3()
         const away = new THREE.Vector3()
-        for (const triangle of this.near(centre.x, centre.z, radius)) {
-            triangle.closestPointToPoint(centre, closest)
-            away.subVectors(centre, closest)
+        for (const triangle of this.near(center.x, center.z, radius)) {
+            triangle.closestPointToPoint(center, closest)
+            away.subVectors(center, closest)
             const distance = away.length()
             if (distance >= radius || distance < 1e-6) continue
             if (!level) {
-                centre.addScaledVector(away, (radius - distance) / distance)
+                center.addScaledVector(away, (radius - distance) / distance)
                 continue
             }
             // Sideways only, just far enough that the face is a radius away.
@@ -37,7 +37,7 @@ export class Obstacles {
             away.y = 0
             const across = away.length()
             if (across < 1e-6) continue
-            centre.addScaledVector(away, (Math.sqrt(radius * radius - rise * rise) - across) / across)
+            center.addScaledVector(away, (Math.sqrt(radius * radius - rise * rise) - across) / across)
         }
     }
 
@@ -115,6 +115,6 @@ export class Solid {
     }
 }
 
-function cell(metres: number): number {
-    return Math.floor(metres / CELL_M)
+function cell(meters: number): number {
+    return Math.floor(meters / CELL_M)
 }

@@ -57,9 +57,9 @@ export function showLevels(world: World<Entity>, camera: THREE.Camera, pixelAngl
         if (loaded.size === 0) continue
         entity.object3d.getWorldPosition(where)
         entity.object3d.getWorldScale(scale)
-        const metresPerPixel = where.distanceTo(camera.position) * pixelAngle
+        const metersPerPixel = where.distanceTo(camera.position) * pixelAngle
         const errors = levelFiles(entity).map((file) => file.geometric_error_m * Math.max(scale.x, scale.y, scale.z))
-        const wanted = chooseLevel(errors, shown ?? errors.length - 1, metresPerPixel)
+        const wanted = chooseLevel(errors, shown ?? errors.length - 1, metersPerPixel)
         const level = nearestLoaded(loaded, wanted)
         if (level === shown) continue
         if (shown !== null) loaded.get(shown)!.visible = false

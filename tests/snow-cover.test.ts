@@ -80,7 +80,7 @@ function square(fromX: number, fromZ: number, size: number, height: number): Wor
 }
 
 const areaOf = ({ corners: [a, b, c] }: { corners: WorldTriangle['corners'] }) => new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).length() / 2
-const centreOf = ({ corners: [a, b, c] }: { corners: WorldTriangle['corners'] }) => new THREE.Vector3().add(a).add(b).add(c).divideScalar(3)
+const centerOf = ({ corners: [a, b, c] }: { corners: WorldTriangle['corners'] }) => new THREE.Vector3().add(a).add(b).add(c).divideScalar(3)
 
 it('a box standing on a big roof keeps snow off only the roof beneath it', () => {
     const roof = square(0, 0, 20, 10)
@@ -90,7 +90,7 @@ it('a box standing on a big roof keeps snow off only the roof beneath it', () =>
 
     const onRoof = snowTops([...roof, ...box]).filter(({ corners }) => corners.every((corner) => corner.y === 10))
     const underBox = onRoof.filter((top) => {
-        const { x, z } = centreOf(top)
+        const { x, z } = centerOf(top)
         return x > 5.67 && x < 7.67 && z > 5.67 && z < 7.67
     })
     const covered = onRoof.reduce((sum, top) => sum + areaOf(top), 0)
@@ -139,8 +139,8 @@ it('a model makes its snow only once snow lies on it while it shows, and never t
     expect(cover.object.visible).toBe(false)
 })
 
-it('keeps the snow the colour it was written as, whatever loads first', async () => {
-    const { SNOW_COLOUR } = await import('../src/weather/snow-cover.ts')
-    expect(SNOW_COLOUR.getHex()).toBe(0xf5f8ff)
-    expect(SNOW_COLOUR.r).toBeCloseTo(0xf5 / 255, 6)
+it('keeps the snow the color it was written as, whatever loads first', async () => {
+    const { SNOW_COLOR } = await import('../src/weather/snow-cover.ts')
+    expect(SNOW_COLOR.getHex()).toBe(0xf5f8ff)
+    expect(SNOW_COLOR.r).toBeCloseTo(0xf5 / 255, 6)
 })

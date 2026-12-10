@@ -43,7 +43,7 @@ describe('the ground', () => {
         const slopeHeights = new Float32Array(slopeSamples * slopeSamples)
         for (let row = 0; row < slopeSamples; row++) for (let column = 0; column < slopeSamples; column++) slopeHeights[row * slopeSamples + column] = column - 100
         const slope = new Ground(slopeHeights, 2000, slopeSamples)
-        // The ray falls 1 m for each metre east; the ground rises 0.1 m: they meet where 100 − x = 0.1x.
+        // The ray falls 1 m for each meter east; the ground rises 0.1 m: they meet where 100 − x = 0.1x.
         const hit = slope.raycast(new Ray(new Vector3(0, 100, 0), new Vector3(1, -1, 0).normalize()), 5000)!
         expect(Math.abs(hit.x - 100 / 1.1), `met at ${hit.x}`).toBeLessThan(0.02)
         expect(slope.raycast(new Ray(new Vector3(0, 100, 0), new Vector3(0, 1, 0)), 5000)).toBeNull()

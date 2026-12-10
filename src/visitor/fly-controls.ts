@@ -28,7 +28,7 @@ const MIN_SPEED = 1
 const MAX_SPEED = 400
 const SPEED_STEP = 1.2
 const FAST = 4
-// A brisk walk, in metres a second; Shift runs at FAST times it.
+// A brisk walk, in meters a second; Shift runs at FAST times it.
 const WALKING_SPEED = 1.75
 // A share of the distance to what's in view, for each unit the wheel turns.
 const ZOOM_PER_WHEEL = 0.002
@@ -197,7 +197,7 @@ export class FlyControls {
     readonly raycaster = new Raycaster()
     onSpeed: (speed: number) => void
     spotAlong: (ray: Ray) => Vector3 | null
-    // Metres of zoom still to go, forward or back.
+    // Meters of zoom still to go, forward or back.
     zooming = 0
     speed = DEFAULT_SPEED
     yaw = 0

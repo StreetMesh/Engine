@@ -29,7 +29,7 @@ export class SiteGround {
         return spot.applyMatrix4(this.toScene).y
     }
 
-    // Which way the ground faces under a spot, from its slope between neighbours this far either side, as Studio's
+    // Which way the ground faces under a spot, from its slope between neighbors this far either side, as Studio's
     // terrain.js has it: what a headset's teleport can land on.
     normalAt(x: number, z: number, step = 0.5): THREE.Vector3 {
         const eastward = this.heightAt(x + step, z) - this.heightAt(x - step, z)

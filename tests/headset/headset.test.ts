@@ -25,7 +25,7 @@ function flick(rig: FakeHeadset, gamepad: Pad, x: number, y: number, now: number
     return frames(rig, 1, now)
 }
 
-// A box standing on the ground, centred at x, z.
+// A box standing on the ground, centerd at x, z.
 function standBox(rig: FakeHeadset, width: number, height: number, depth: number, x: number, z: number): void {
     const mesh = new Mesh(new BoxGeometry(width, height, depth))
     mesh.position.set(x, height / 2, z)
@@ -97,12 +97,12 @@ describe('with a controller', () => {
         expect(rig.headInWorld().z).toBeCloseTo(0.8, 9)
     })
 
-    it('a step goes up a kerb, but never through a wall', () => {
-        const kerb = fakeHeadset()
-        standBox(kerb, 4, 0.3, 4, 0, 2.5)
-        const gamepad = withController(kerb)
-        flick(kerb, gamepad, 0, 0.9, frames(kerb, 1, 0))
-        expect(kerb.headInWorld().y).toBeCloseTo(1.9, 6)
+    it('a step goes up a curb, but never through a wall', () => {
+        const curb = fakeHeadset()
+        standBox(curb, 4, 0.3, 4, 0, 2.5)
+        const gamepad = withController(curb)
+        flick(curb, gamepad, 0, 0.9, frames(curb, 1, 0))
+        expect(curb.headInWorld().y).toBeCloseTo(1.9, 6)
 
         const wall = fakeHeadset()
         standBox(wall, 4, 3, 1, 0, 1)

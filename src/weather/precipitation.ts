@@ -17,14 +17,14 @@ interface Kind {
     sway: number
     flake: number
     length: number
-    colour: number
+    color: number
     opacity: number
 }
 
-// In metres and metres a second.
+// In meters and meters a second.
 const KINDS: Record<Downfall, Kind> = {
-    rain: { count: 15000, speed: 4, sway: 0, flake: 0, length: 0.3, colour: 0xaab6c2, opacity: 0.55 },
-    snow: { count: 40000, speed: 0.45, sway: 0.25, flake: 0.04, length: 0, colour: 0xffffff, opacity: 0.9 },
+    rain: { count: 15000, speed: 4, sway: 0, flake: 0, length: 0.3, color: 0xaab6c2, opacity: 0.55 },
+    snow: { count: 40000, speed: 0.45, sway: 0.25, flake: 0.04, length: 0, color: 0xffffff, opacity: 0.9 },
 }
 // How far from the eye the drops reach. They fill a cube this far from the eye on every side, and fade out over the
 // outer part of the ball inside it, so the cube's shape never shows.
@@ -105,8 +105,8 @@ export class Precipitation {
         geometry.setAttribute('aPhase', new THREE.Float32BufferAttribute(atBothEnds(seeds.phases, 1), 1))
         // 0 for the drop itself, 1 for the top of its streak.
         geometry.setAttribute('aTail', new THREE.Float32BufferAttribute(seeds.phases.flatMap(() => [0, 1]), 1))
-        const { colour, opacity } = this.settings
-        const material = falling(new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity }), this.uniforms, this.settings)
+        const { color, opacity } = this.settings
+        const material = falling(new THREE.LineBasicMaterial({ color: color, transparent: true, opacity }), this.uniforms, this.settings)
         this.material = material
         return new THREE.LineSegments(geometry, material)
     }
@@ -115,9 +115,9 @@ export class Precipitation {
         const geometry = new THREE.BufferGeometry()
         geometry.setAttribute('position', new THREE.Float32BufferAttribute(seeds.places, 3))
         geometry.setAttribute('aPhase', new THREE.Float32BufferAttribute(seeds.phases, 1))
-        const { colour, opacity, flake } = this.settings
+        const { color, opacity, flake } = this.settings
         this.sprite = softDot()
-        const material = falling(new THREE.PointsMaterial({ color: colour, map: this.sprite, size: flake, transparent: true, opacity, depthWrite: false }), this.uniforms, this.settings)
+        const material = falling(new THREE.PointsMaterial({ color: color, map: this.sprite, size: flake, transparent: true, opacity, depthWrite: false }), this.uniforms, this.settings)
         this.material = material
         return new THREE.Points(geometry, material)
     }
@@ -227,18 +227,18 @@ export class RoofMap {
         this.texture.dispose()
     }
 
-    // Raises every cell whose centre the triangle lies over to its height there. Its corners count too, so a triangle
+    // Raises every cell whose center the triangle lies over to its height there. Its corners count too, so a triangle
     // smaller than a cell, or a wall's top edge, still marks the cells it stands in.
     private cover(corners: Corners, raise: (column: number, row: number, height: number) => void): void {
         for (const corner of corners) raise(this.column(corner.x), this.row(corner.z), corner.y)
 
         const columns = corners.map((corner) => this.column(corner.x))
         const rows = corners.map((corner) => this.row(corner.z))
-        const centre = new THREE.Vector3()
+        const center = new THREE.Vector3()
         for (let row = Math.min(...rows); row <= Math.max(...rows); row++) {
             for (let column = Math.min(...columns); column <= Math.max(...columns); column++) {
-                centre.set(this.origin.x + (column + 0.5) * this.cell, 0, this.origin.y + (row + 0.5) * this.cell)
-                const height = heightAbove(corners, centre)
+                center.set(this.origin.x + (column + 0.5) * this.cell, 0, this.origin.y + (row + 0.5) * this.cell)
+                const height = heightAbove(corners, center)
                 if (height !== null) raise(column, row, height)
             }
         }

@@ -8,7 +8,7 @@ import * as THREE from 'three'
 import type { Weather } from '../formats.ts'
 import { heightAbove, type WorldTriangle } from '../visitor/triangles.ts'
 
-export const SNOW_COLOUR = new THREE.Color(0xf5f8ff)
+export const SNOW_COLOR = new THREE.Color(0xf5f8ff)
 
 // Per second: the amount reaches 1 in about 50 seconds of snowfall.
 const FALL_RATE = 0.02
@@ -38,12 +38,12 @@ const NARROWEST_LEDGE_M = 0.06
 // The snow sits this far above the face it lies on, so the two never fight over the same depth.
 const LIFT_M = 0.008
 // A point counts as sheltered when another face is more than this far above it. Snow buries what stands lower, like
-// the seams on a metal roof, rather than being kept off by it; and a face never shelters itself or its neighbour in
+// the seams on a metal roof, rather than being kept off by it; and a face never shelters itself or its neighbor in
 // the same plane.
 const SHELTER_TOLERANCE_M = 0.12
 const SHELTER_CELL_M = 0.3
 // A roof is decided piece by piece, not triangle by triangle: a box standing on a big roof would otherwise leave the
-// whole triangle under its middle bare, open sky and all. A piece this small whose corners and centre agree is kept or
+// whole triangle under its middle bare, open sky and all. A piece this small whose corners and center agree is kept or
 // dropped whole; one that straddles a shelter's edge is split until it's the smallest worth drawing.
 const SETTLED_PIECE_M = 4
 const SMALLEST_PIECE_M = 0.5
@@ -71,7 +71,7 @@ interface SnowUniforms {
     uCover: THREE.IUniform<number>
     uDepth: THREE.IUniform<number>
     uWet: THREE.IUniform<number>
-    uSnowColour: THREE.IUniform<THREE.Color>
+    uSnowColor: THREE.IUniform<THREE.Color>
 }
 
 // A piece of a face open to the sky that holds snow, and how flat that face is.
@@ -90,7 +90,7 @@ export class Snowfall {
         uCover: { value: 0 },
         uDepth: { value: 0 },
         uWet: { value: 0 },
-        uSnowColour: { value: SNOW_COLOUR },
+        uSnowColor: { value: SNOW_COLOR },
     }
 
     get cover(): number {
@@ -150,14 +150,14 @@ export function snowOnGround<Material extends THREE.MeshStandardMaterial>(materi
         shader.vertexShader = 'varying vec3 vSnowWorld;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n    vSnowWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;')
         shader.fragmentShader =
             NOISE +
-            'uniform float uWet;\nuniform vec3 uSnowColour;\n' +
+            'uniform float uWet;\nuniform vec3 uSnowColor;\n' +
             shader.fragmentShader
                 .replace(
                     '#include <color_fragment>',
                     /* glsl */ `#include <color_fragment>
     float snowNoise = snowPatches(vSnowWorld.xz * 0.35);
     float snowLying = smoothstep(snowNoise - 0.06, snowNoise + 0.06, uCover * 1.15);
-    diffuseColor.rgb = mix(diffuseColor.rgb * (1.0 - 0.38 * uWet), uSnowColour, snowLying);`,
+    diffuseColor.rgb = mix(diffuseColor.rgb * (1.0 - 0.38 * uWet), uSnowColor, snowLying);`,
                 )
                 .replace(
                     '#include <roughnessmap_fragment>',
@@ -171,7 +171,7 @@ export function snowOnGround<Material extends THREE.MeshStandardMaterial>(materi
 
 // The snow lying on a model: a thin, open-bottomed prism on every face that is flat enough and open to the sky. The
 // prisms start flat; the vertex shader raises their tops straight up as the snow deepens, less on steep roofs, so the
-// tops stay level and neighbouring rows never part.
+// tops stay level and neighboring rows never part.
 //
 // It's made only once snow lies on the model while it shows. Finding which faces are open to the sky takes up to a
 // second for a big model, and nothing draws meanwhile, so a model that never sees snow never pays for it, and no two
@@ -204,7 +204,7 @@ export class SnowCover {
     }
 
     private make(): void {
-        const material = new THREE.MeshStandardMaterial({ color: SNOW_COLOUR, roughness: 0.9, flatShading: true, side: THREE.DoubleSide })
+        const material = new THREE.MeshStandardMaterial({ color: SNOW_COLOR, roughness: 0.9, flatShading: true, side: THREE.DoubleSide })
         const snowfall = this.snowfall
         material.onBeforeCompile = (shader) => {
             Object.assign(shader.uniforms, snowfall.uniforms)
@@ -287,16 +287,16 @@ export function snowTops(triangles: readonly WorldTriangle[]): SnowTop[] {
 }
 
 function openPieces(corners: Corners, isSheltered: (point: THREE.Vector3) => boolean, pieces: Corners[] = []): Corners[] {
-    const centre = centreOf(corners)
+    const center = centerOf(corners)
     const longest = longestEdge(corners)
 
     if (longest <= SMALLEST_PIECE_M) {
-        if (!isSheltered(centre)) pieces.push(corners)
+        if (!isSheltered(center)) pieces.push(corners)
         return pieces
     }
 
     if (longest <= SETTLED_PIECE_M) {
-        const sheltered = samplesOf(corners, centre).map(isSheltered)
+        const sheltered = samplesOf(corners, center).map(isSheltered)
         if (sheltered.every((each) => each === sheltered[0])) {
             if (!sheltered[0]) pieces.push(corners)
             return pieces
@@ -307,9 +307,9 @@ function openPieces(corners: Corners, isSheltered: (point: THREE.Vector3) => boo
     return pieces
 }
 
-function samplesOf(corners: Corners, centre: THREE.Vector3): THREE.Vector3[] {
-    const inset = (corner: THREE.Vector3) => corner.clone().lerp(centre, Math.min(1, SAMPLE_INSET_M / Math.max(corner.distanceTo(centre), 1e-9)))
-    return [...corners.map(inset), centre]
+function samplesOf(corners: Corners, center: THREE.Vector3): THREE.Vector3[] {
+    const inset = (corner: THREE.Vector3) => corner.clone().lerp(center, Math.min(1, SAMPLE_INSET_M / Math.max(corner.distanceTo(center), 1e-9)))
+    return [...corners.map(inset), center]
 }
 
 // Split across the longest edge, so a long, thin face is cut along its length into a few pieces rather than into
@@ -342,7 +342,7 @@ function edgesOf(corners: Corners): [THREE.Vector3, THREE.Vector3][] {
     return corners.map((corner, index) => [corner, corners[(index + 1) % corners.length]!])
 }
 
-// The same edge in either direction, to the millimetre.
+// The same edge in either direction, to the millimeter.
 function edgeKey(from: THREE.Vector3, to: THREE.Vector3): string {
     const [first, second] = [pointKey(from), pointKey(to)].sort()
     return `${first}|${second}`
@@ -356,7 +356,7 @@ function midpoint(a: THREE.Vector3, b: THREE.Vector3): THREE.Vector3 {
     return new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5)
 }
 
-function centreOf([a, b, c]: Corners): THREE.Vector3 {
+function centerOf([a, b, c]: Corners): THREE.Vector3 {
     return new THREE.Vector3().add(a).add(b).add(c).divideScalar(3)
 }
 

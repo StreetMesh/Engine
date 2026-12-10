@@ -23,7 +23,7 @@ it('teleporting after turning still lands the head on the target', () => {
     close(rig.toWorld(head), { x: -4, y: 1.7, z: 8 })
 })
 
-it('turning keeps the head where it is, off-centre in the room', () => {
+it('turning keeps the head where it is, off-center in the room', () => {
     const rig = new PlayerRig()
     const head = { x: 2, y: 1.6, z: 1 }
     rig.teleport({ x: 5, y: 0, z: 5 }, head)

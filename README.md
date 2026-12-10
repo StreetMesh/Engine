@@ -17,7 +17,7 @@ Engine refuses any whose bytes don't hash to the name they were pinned by.
 - **Models:** every level of detail a model pins, coarsest first, switching by geometric error as Studio does.
 - **People:** a VRM stands in the scene as any model does, at rest with arms at their sides until the Engine plays
   clips. [`examples/a-person`](examples/a-person) is the smallest scene with one.
-- **Sky:** daylight at an hour in a kind of weather, with Studio's light and fog, or a flat colour.
+- **Sky:** daylight at an hour in a kind of weather, with Studio's light and fog, or a flat color.
 - **Rain and snow** (`src/weather/`): Studio's, falling round the eye and landing on every model's roofs or the
   ground, never inside. Snow builds up on the models' open, flat faces and on the ground while it falls and melts with
   the daylight after; rain wets the ground. `engine.snowfall.hold(amount)` keeps an amount of snow lying, from 0 to 1,
@@ -42,7 +42,7 @@ Engine refuses any whose bytes don't hash to the name they were pinned by.
   `look`, `jump`, `run`, `zoom`, `pull` and `changeSpeed`. In a headset: `teleport`, `snapTurn`, `step`,
   `moveWithHands` and `wristLook`. Switching one off stops whatever it was doing at once.
 
-It renders as Studio did on three.js r147, so the two match: colours as written and light in r147's units. Retuning
+It renders as Studio did on three.js r147, so the two match: colors as written and light in r147's units. Retuning
 for physically based light is a later, deliberate step.
 
 Not yet: scripts.
@@ -74,7 +74,7 @@ A Quest pauses a page while the headset isn't worn, so nothing draws until it's 
 The ground's heights follow Studio's Site editor exactly: `tests/ground.test.ts` pins the Engine to the same numbers as
 Studio's `terrain.js` and its `SiteGroundTest`.
 
-## Licence
+## License
 
-MIT; see [LICENSE](LICENSE). The controller and hand models in `assets/webxr-input-profiles` carry their own MIT licence,
+MIT; see [LICENSE](LICENSE). The controller and hand models in `assets/webxr-input-profiles` carry their own MIT license,
 beside them.

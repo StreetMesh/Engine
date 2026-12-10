@@ -2,7 +2,7 @@
 
 A scene is one space in an Experience: a town square, a room, a stretch of open space. It's data: entities, each with a
 set of components, laid out in plain 3D space with no ground, place or sky built in. Studio's editor writes it, agents
-may edit it, and the StreetMesh Engine loads it. Behaviour is code and lives elsewhere (`scripts/`, `rooms/`); a scene
+may edit it, and the StreetMesh Engine loads it. Behavior is code and lives elsewhere (`scripts/`, `rooms/`); a scene
 never holds code, and placement is never generated as code, so the editor and agents edit the same file.
 
 Whatever a scene shows comes from the Experience's assets, each pinned in its [asset lockfile](assets-lock.md): a
@@ -39,7 +39,7 @@ One JSON object, UTF-8, in `scenes/<name>.json`:
 
 ## Space
 
-Metres, **+y up**, right-handed, as in glTF. An asset's front faces **+z**, so an unturned building faces +z.
+Meters, **+y up**, right-handed, as in glTF. An asset's front faces **+z**, so an unturned building faces +z.
 
 A rotation is three angles in degrees, `[x, y, z]`, applied as three.js's `YXZ` Euler order: the turn about the
 vertical first, then the tilt about the entity's own x (positive tips its front down), then the lean about its own z.
@@ -74,7 +74,7 @@ Where an entity is, relative to its parent or to the scene's origin. An entity w
 
 | Field | Default | What it is |
 |---|---|---|
-| `position` | `[0, 0, 0]` | `[x, y, z]` in metres |
+| `position` | `[0, 0, 0]` | `[x, y, z]` in meters |
 | `rotation` | `[0, 0, 0]` | `[x, y, z]` in degrees, as above |
 | `scale` | `1` | One factor for every axis, or `[x, y, z]`. Assets are made at real size, so anything but 1 is a choice to show one bigger or smaller |
 
@@ -99,7 +99,7 @@ entity's transform turns it. Like any other entity it can be moved, turned and s
 | `asset` | required | A key in the lockfile naming a `site` |
 | `terrain` | `true` | Show the Site's ground. Off, its buildings keep their heights; there's just no ground under them |
 | `map` | `true` | Show the streets, water and buildings around it, from the map |
-| `empty_plots` | `clear` | What the Site's empty plots, those set aside for buildings not modelled yet, show. `clear`: level ground, the map's buildings there taken away, as Studio's Site editor shows them. `map`: the map's buildings stand there and the ground is left as it was |
+| `empty_plots` | `clear` | What the Site's empty plots, those set aside for buildings not modeled yet, show. `clear`: level ground, the map's buildings there taken away, as Studio's Site editor shows them. `map`: the map's buildings stand there and the ground is left as it was |
 
 ### `environment`
 
