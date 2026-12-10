@@ -71,3 +71,8 @@ A Quest pauses a page while the headset isn't worn, so nothing draws until it's 
 
 The ground's heights follow Studio's Site editor exactly: `tests/ground.test.ts` pins the Engine to the same numbers as
 Studio's `terrain.js` and its `SiteGroundTest`.
+
+## Licence
+
+MIT; see [LICENSE](LICENSE). The controller and hand models in `assets/webxr-input-profiles` carry their own MIT licence,
+beside them.

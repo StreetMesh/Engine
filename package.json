@@ -3,6 +3,11 @@
     "version": "0.1.0",
     "private": true,
     "description": "The StreetMesh Engine: plays Experiences in a browser or a headset, on three.js.",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/StreetMesh/Engine.git"
+    },
     "type": "module",
     "exports": {
         ".": "./src/index.ts"
@@ -10,6 +15,8 @@
     "files": [
         "src",
         "assets",
+        "contracts",
+        "LICENSE",
         "README.md"
     ],
     "scripts": {
