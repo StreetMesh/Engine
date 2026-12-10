@@ -1,0 +1,14 @@
+{
+  "format": "streetmesh-assets-lock",
+  "version": 1,
+  "assets": {
+    "person": {
+      "type": "person",
+      "title": "A person",
+      "source": { "studio": "https://studio.streetmesh.test", "id": "01m8qgx1d00st0y9jfyc4r83kw", "version": 7 },
+      "files": [
+        { "sha256": "5a92bad7a427e752faec3a2fd9112a15f581f6d9741efade8bb6bd2a3f5f1d30", "bytes": 5611032 }
+      ]
+    }
+  }
+}

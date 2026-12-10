@@ -20,6 +20,7 @@
         "quest": "node scripts/quest.mjs"
     },
     "dependencies": {
+        "@pixiv/three-vrm-core": "3.6.1",
         "miniplex": "2.0.0",
         "three": "0.185.0"
     },

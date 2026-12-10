@@ -15,6 +15,8 @@ Engine refuses any whose bytes don't hash to the name they were pinned by.
   blocks with those under plots cleared, and every placed model. The scene's `site` component turns the ground and map
   on or off, and chooses whether empty plots clear the map.
 - **Models:** every level of detail a model pins, coarsest first, switching by geometric error as Studio does.
+- **People:** a VRM stands in the scene as any model does, at rest with arms at their sides until the Engine plays
+  clips. [`examples/a-person`](examples/a-person) is the smallest scene with one.
 - **Sky:** daylight at an hour in a kind of weather, with Studio's light and fog, or a flat colour.
 - **Rain and snow** (`src/weather/`): Studio's, falling round the eye and landing on every model's roofs or the
   ground, never inside. Snow builds up on the models' open, flat faces and on the ground while it falls and melts with
