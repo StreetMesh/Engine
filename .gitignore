@@ -4,4 +4,4 @@ dist/
 examples/*/assets/*
 !examples/*/assets/.gitkeep
 # The worked example's Site file stays in git, so the example can be read whole; its ground, map and models don't.
-!examples/old-town-mall/assets/9776c9a3f73aa01880762e9392aac691c00907a39ecee9431b3be259464130e5.json
+!examples/old-town-mall/assets/d67687159e7f7795cd5731ef195bdb620b5adc5f440f260308e4b2b9bc96640e.json

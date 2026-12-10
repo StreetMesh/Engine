@@ -48,7 +48,7 @@ changes when the asset is updated, so scenes don't either.
 | `files` | yes | Its files (below) |
 | `source` | no | Where it came from (below). Absent, it was made by hand and its files are in the repository's `assets/` |
 | `attribution` | no | Credit the Engine shows while the asset is in view, as its license asks |
-| `licence` | no | The SPDX identifier of its license, when it isn't the Experience's own |
+| `license` | no | The SPDX identifier of its license, when it isn't the Experience's own |
 
 ### Types
 

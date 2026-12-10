@@ -18,7 +18,7 @@ The schema is [schema/site.schema.json](schema/site.schema.json).
   "name": "Old Town Mall — Loudoun & Boscawen",
   "place": { "name": "Loudoun St & Boscawen St, Winchester, Virginia", "latitude": 39.18406, "longitude": -78.16565, "elevation_m": 214.3 },
   "terrain": { "sha256": "9deabd23…", "bytes": 1444804, "size": 3000, "samples": 601 },
-  "map": { "sha256": "f83ca485…", "bytes": 1013694, "attribution": "Map data © OpenStreetMap contributors", "licence": "ODbL-1.0" },
+  "map": { "sha256": "f83ca485…", "bytes": 1013694, "attribution": "Map data © OpenStreetMap contributors", "license": "ODbL-1.0" },
   "assets": { "frederick-county-courthouse": { "type": "building", … } },
   "placements": {
     "frederick-county-courthouse": { "asset": "frederick-county-courthouse", "transform": { "position": [67.5, 1.268, -36], "rotation": [0, -106.3, 0], "scale": 1.2234 }, "pad": { "width": 17.5, "depth": 30.5 }, "hides": [2749] },
@@ -71,7 +71,7 @@ The streets, paths, railways, water and buildings around the Site, drawn as simp
 | Field | What it is |
 |---|---|
 | `sha256`, `bytes` | The file holding them: JSON, in the Site's meters, as Studio's survey writes it |
-| `attribution`, `licence` | What the map data's license asks for, and its SPDX identifier |
+| `attribution`, `license` | What the map data's license asks for, and its SPDX identifier |
 
 The map is one way to show the Site's surroundings. Studio's Site editor may later dress them with textures instead;
 that's the Site's business, and a scene still only turns its map on or off.

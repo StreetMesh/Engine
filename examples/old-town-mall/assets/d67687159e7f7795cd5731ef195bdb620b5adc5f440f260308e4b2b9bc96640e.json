@@ -19,7 +19,7 @@
         "sha256": "f83ca485a8e13a12439dfa96e6a7cda1dfca9bb38d667c12c0881f42ec73e8d4",
         "bytes": 1013694,
         "attribution": "Map data © OpenStreetMap contributors",
-        "licence": "ODbL-1.0"
+        "license": "ODbL-1.0"
     },
     "assets": {
         "frederick-county-courthouse": {
