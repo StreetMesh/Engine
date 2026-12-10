@@ -8,6 +8,7 @@ import type { PinnedFiles } from './assets.ts'
 import { chooseLevel } from './detail-levels.ts'
 import { EXTENSIONS, isLevelFile, type LevelFile } from './formats.ts'
 import { presentModel } from './look.ts'
+import { loadPerson } from './person.ts'
 import type { Entity } from './world.ts'
 
 const loader = new GLTFLoader()
@@ -20,14 +21,22 @@ export async function loadModel(entity: Entity, files: PinnedFiles, onLoaded: ()
     const levels = levelFiles(entity).toReversed()
     await Promise.all(
         levels.map(async (file) => {
-            const gltf = await loader.parseAsync(await files.bytes(file, extension), '')
-            entity.windowGlass = [...(entity.windowGlass ?? []), ...presentModel(gltf.scene)]
-            gltf.scene.visible = false
-            entity.object3d!.add(gltf.scene)
-            entity.levels!.loaded.set(file.level, gltf.scene)
+            const model = await load(entity, await files.bytes(file, extension))
+            model.visible = false
+            entity.object3d!.add(model)
+            entity.levels!.loaded.set(file.level, model)
             onLoaded()
         }),
     )
+}
+
+// A person is a VRM, shown as it comes; everything else is a GLB shown as Studio shows its models, with its window glass
+// kept to light at night.
+async function load(entity: Entity, bytes: ArrayBuffer): Promise<THREE.Object3D> {
+    if (entity.asset!.type === 'person') return loadPerson(bytes)
+    const { scene } = await loader.parseAsync(bytes, '')
+    entity.windowGlass = [...(entity.windowGlass ?? []), ...presentModel(scene)]
+    return scene
 }
 
 // A model's files as levels: a file pinned without one, such as a person's, is level 0.

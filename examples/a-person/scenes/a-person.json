@@ -1,0 +1,27 @@
+{
+  "format": "streetmesh-scene",
+  "version": 1,
+  "name": "A person",
+  "arrive_at": "in-front",
+  "entities": {
+    "sky": {
+      "components": {
+        "environment": { "sky": "daylight", "hour": 10, "weather": "clear" }
+      }
+    },
+    "person": {
+      "name": "Someone standing at the origin, facing +z",
+      "components": {
+        "transform": { "position": [0, 0, 0] },
+        "model": { "asset": "person" }
+      }
+    },
+    "in-front": {
+      "name": "A few steps in front of them, looking back",
+      "components": {
+        "transform": { "position": [0, 1.1, 3.2], "rotation": [0, 180, 0] },
+        "spawn": { "mode": "fly" }
+      }
+    }
+  }
+}
