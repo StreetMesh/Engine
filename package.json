@@ -1,7 +1,6 @@
 {
     "name": "@streetmesh/engine",
     "version": "0.1.0",
-    "private": true,
     "description": "The StreetMesh Engine: plays Experiences in a browser or a headset, on three.js.",
     "license": "MIT",
     "repository": {
@@ -10,10 +9,13 @@
     },
     "type": "module",
     "exports": {
-        ".": "./src/index.ts"
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
     },
     "files": [
-        "src",
+        "dist",
         "assets",
         "contracts",
         "LICENSE",
@@ -24,20 +26,28 @@
         "test": "vitest run",
         "check": "tsc --noEmit",
         "smoke:headset": "node scripts/headset-smoke.mjs",
-        "quest": "node scripts/quest.mjs"
+        "quest": "node scripts/quest.mjs",
+        "package": "tsc -p tsconfig.package.json",
+        "prepack": "npm run package"
     },
     "dependencies": {
         "@pixiv/three-vrm-core": "3.6.1",
-        "miniplex": "2.0.0",
-        "three": "0.185.0"
+        "miniplex": "2.0.0"
+    },
+    "peerDependencies": {
+        "three": "0.185.x"
     },
     "devDependencies": {
         "@types/node": "22.20.7",
         "@types/three": "0.185.0",
         "ajv": "8.20.0",
         "iwer": "2.9.2",
+        "three": "0.185.0",
         "typescript": "7.0.2",
         "vite": "8.4.1",
         "vitest": "5.1.2"
+    },
+    "publishConfig": {
+        "access": "public"
     }
 }

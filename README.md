@@ -51,6 +51,25 @@ The headset's controller and hand models are the Engine's own copy (`assets/webx
 Quest uses, so a venue never fetches anything from another site while people are in it. `tests/own-files.test.ts`
 fails if the Engine's code ever addresses another site.
 
+## Using it
+
+```sh
+npm install @streetmesh/engine three@0.185
+```
+
+```ts
+import { Engine } from '@streetmesh/engine'
+
+const engine = new Engine(canvas)
+await engine.open('/my-experience/', 'scenes/plaza.json')
+engine.start()
+```
+
+three.js is a peer dependency, so a page that uses three.js itself shares one copy with the Engine. The package is the
+compiled `src/` with its types, the controller and hand models in `assets/`, and the file formats in `contracts/`.
+When a bundler moves the Engine's code, serve `assets/webxr-input-profiles/profiles` yourself and point
+`engine.visitor.headset.inputProfiles` at it.
+
 ## Running it
 
 ```sh
@@ -61,6 +80,7 @@ npm run quest     # with a Quest plugged in by USB: opens the dev page on it, en
 npm run quest -- hour=20 weather=snow snow=0.6   # the same, with any of the dev page's options
 npm test
 npm run check     # types
+npm run package   # compiles src/ into dist/, as publishing does
 ```
 
 The dev page takes `?experience=` (a folder under `examples/`), `?scene=`, and `?from=x,y,z&at=x,y,z` to fly the
