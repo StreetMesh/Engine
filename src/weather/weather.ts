@@ -12,7 +12,7 @@ import { StandingBuilding } from '../visitor/standing-building.ts'
 import { worldTriangles, type WorldTriangle } from '../visitor/triangles.ts'
 import type { Entity } from '../world.ts'
 import { type Downfall, Precipitation, RoofMap } from './precipitation.ts'
-import { SNOW_COLOUR, SnowCover, Snowfall } from './snow-cover.ts'
+import { SNOW_COLOR, SnowCover, Snowfall } from './snow-cover.ts'
 
 // How far snow on the ground brightens the light bouncing up into the shadows.
 const SNOW_BOUNCE = 0.5
@@ -44,7 +44,7 @@ export class WeatherEffects {
         private readonly sky: Sky,
     ) {}
 
-    // Starts or stops the rain or snow for the sky as it has just been set. Under a flat colour nothing falls, and any
+    // Starts or stops the rain or snow for the sky as it has just been set. Under a flat color nothing falls, and any
     // snow lying stays, since there's no sun to melt it.
     set(environment: EnvironmentComponent): void {
         this.weather = environment.sky === 'daylight' ? environment.weather : 'clear'
@@ -66,7 +66,7 @@ export class WeatherEffects {
     update(seconds: number, camera: THREE.Camera): void {
         this.precipitation?.fall(seconds, camera.getWorldPosition(this.eye))
         this.snowfall.step(seconds, this.weather, this.sky.atmosphere?.daylight ?? 0)
-        this.sky.bounceOff(SNOW_COLOUR, Math.min(1, this.snowfall.cover) * SNOW_BOUNCE)
+        this.sky.bounceOff(SNOW_COLOR, Math.min(1, this.snowfall.cover) * SNOW_BOUNCE)
         for (const { object3d, levels } of this.world.with('levels', 'object3d')) {
             for (const model of levels.loaded.values()) this.measure(object3d, model).snow.update(model.visible)
         }

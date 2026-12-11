@@ -1,7 +1,7 @@
 /// <reference types="node" />
 // The file formats in contracts/ check the worked example, and the example's files are the ones it pins.
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import Ajv2020 from 'ajv/dist/2020.js'
 import { describe, expect, it } from 'vitest'
@@ -33,6 +33,19 @@ describe('the worked example', () => {
         expect(createHash('sha256').update(bytes).digest('hex')).toBe(file!.sha256)
         expect(bytes.length).toBe(file!.bytes)
         expect(check('site-1', JSON.parse(bytes.toString('utf8')))).toEqual([])
+    })
+})
+
+describe('every example', () => {
+    it.each(readdirSync(join(ROOT, 'examples')))('%s has a valid scene and lockfile, and names only assets it pins', (name) => {
+        const pinned = json('examples', name, 'assets.lock.json') as { assets: Record<string, unknown> }
+        expect(check('assets-lock-1', pinned)).toEqual([])
+        for (const file of readdirSync(join(ROOT, 'examples', name, 'scenes'))) {
+            const each = json('examples', name, 'scenes', file) as { entities: Record<string, { components: Record<string, { asset?: string }> }> }
+            expect(check('scene-1', each)).toEqual([])
+            const named = Object.values(each.entities).flatMap(({ components }) => [components.model?.asset, components.site?.asset]).filter((key) => key !== undefined)
+            for (const key of named) expect(pinned.assets).toHaveProperty(key)
+        }
     })
 })
 

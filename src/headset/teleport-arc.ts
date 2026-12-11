@@ -178,9 +178,9 @@ export class TeleportArc {
         this.valid = hit ? hit.standable : false
         this.target.copy(this.points[last]!)
 
-        const colour = this.valid ? CAN_LAND : CANNOT_LAND
-        this.material.color.setHex(colour)
-        this.reticle.material.color.setHex(colour)
+        const color = this.valid ? CAN_LAND : CANNOT_LAND
+        this.material.color.setHex(color)
+        this.reticle.material.color.setHex(color)
         this.reticle.visible = this.valid
         if (this.reticle.visible && this.ringShown) this.ring.lerp(this.target, easing(elapsed, RING_LAG_S))
         else this.ring.copy(this.target)

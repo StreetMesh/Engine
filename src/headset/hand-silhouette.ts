@@ -30,7 +30,7 @@ interface Passes {
 
 let materials: Passes | null = null
 
-// The hands stand apart from the scene, so neither fog nor the sky's colour tints them.
+// The hands stand apart from the scene, so neither fog nor the sky's color tints them.
 function silhouetteMaterials(): Passes {
     materials ??= {
         depth: new MeshBasicMaterial({

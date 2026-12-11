@@ -100,7 +100,7 @@
         "attribution": {
           "type": "string"
         },
-        "licence": {
+        "license": {
           "type": "string"
         }
       }

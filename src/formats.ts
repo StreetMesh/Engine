@@ -3,7 +3,7 @@
 
 export type Vector3Tuple = [number, number, number]
 
-// Where something stands: metres, then degrees in three.js's YXZ order (positive y turns +z towards +x, positive x
+// Where something stands: meters, then degrees in three.js's YXZ order (positive y turns +z towards +x, positive x
 // tips the front down), then a uniform or per-axis scale.
 export interface Transform {
     position?: Vector3Tuple
@@ -73,7 +73,7 @@ export interface Asset {
     files: (PinnedFile | LevelFile)[]
     source?: { studio: string; id: string; version: number }
     attribution?: string
-    licence?: string
+    license?: string
 }
 
 export interface AssetsLock {
@@ -96,13 +96,13 @@ export interface Site {
     name: string
     place?: { name: string; latitude: number; longitude: number; elevation_m: number }
     terrain?: PinnedFile & { size: number; samples: number; attribution?: string }
-    map?: PinnedFile & { attribution?: string; licence?: string }
+    map?: PinnedFile & { attribution?: string; license?: string }
     assets: Record<string, Asset>
     placements: Record<string, Placement>
 }
 
 // A map file, as Studio's survey writes it: lines along the ground, water outlines and building footprints, every
-// point a flat list of x, z in the Site's metres.
+// point a flat list of x, z in the Site's meters.
 export interface SiteMap {
     size: number
     lines: { kind: string; width: number; name: string | null; points: number[] }[]

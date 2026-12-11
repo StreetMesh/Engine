@@ -26,7 +26,7 @@ const SESSION_INIT: XRSessionInit = { optionalFeatures: ['local-floor', 'bounded
 const SNAP_TURN = (45 * Math.PI) / 180
 // A step, forward or back, as Meta's own back step: about one stride.
 const STEP_M = 0.8
-// A step goes up a kerb or a stair this high, and no higher.
+// A step goes up a curb or a stair this high, and no higher.
 const STEP_UP_M = 0.5
 // Where a step looks for a wall in the way: about chest height.
 const CHEST_M = 1.2
@@ -74,7 +74,7 @@ export interface HeadsetWorld {
     ground: ArcGround
     // What a teleport can land on besides the ground.
     landing(): Landing[]
-    // How far a teleport aimed at 45° carries, in metres.
+    // How far a teleport aimed at 45° carries, in meters.
     reach(): number
     // The visitor as something solid: what a step stands on and is stopped by.
     body: Body
@@ -364,7 +364,7 @@ export class Headset {
         if (request === 'step-back' && step) this.step(-1, head)
     }
 
-    // A stride the way the head faces, or back from it, onto whatever floor is there: up a kerb, down off one, but
+    // A stride the way the head faces, or back from it, onto whatever floor is there: up a curb, down off one, but
     // never through a wall.
     private step(sign: number, head: XRRigidTransform): void {
         const along = this.rig.worldDirection(lookingAlong(head))

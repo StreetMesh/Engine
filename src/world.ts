@@ -36,7 +36,7 @@ export function createWorld(): World<Entity> {
 
 const DEGREE = Math.PI / 180
 
-// Places an object as a transform says: metres, degrees in YXZ order, and a scale.
+// Places an object as a transform says: meters, degrees in YXZ order, and a scale.
 export function applyTransform(object: THREE.Object3D, transform: Transform = {}): void {
     const [x, y, z] = transform.position ?? [0, 0, 0]
     const [pitch, turn, lean] = transform.rotation ?? [0, 0, 0]

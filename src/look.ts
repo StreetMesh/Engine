@@ -1,6 +1,6 @@
-// How a model from Studio is shown: flat-shaded, every face one colour cell of its palette atlas, casting and taking
+// How a model from Studio is shown: flat-shaded, every face one color cell of its palette atlas, casting and taking
 // shadows, with the windows the pipeline marked as glass able to glow at night. Ported from Studio's building-look.js,
-// with its colour and intensity, so a building looks in the Engine as it does on Studio's Site page.
+// with its color and intensity, so a building looks in the Engine as it does on Studio's Site page.
 import * as THREE from 'three'
 
 const WINDOW_LIGHT = 0xffc46b
@@ -14,7 +14,7 @@ export function presentModel(model: THREE.Object3D): THREE.MeshStandardMaterial[
         node.castShadow = true
         node.receiveShadow = true
         const material = node.material as THREE.MeshStandardMaterial
-        // Every face samples the middle of one flat colour cell, so the atlas must never blend cells.
+        // Every face samples the middle of one flat color cell, so the atlas must never blend cells.
         if (material.map) {
             material.map.magFilter = THREE.NearestFilter
             material.map.minFilter = THREE.NearestFilter

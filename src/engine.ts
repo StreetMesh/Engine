@@ -1,7 +1,7 @@
 // The Engine: opens an Experience's scene, stands its entities in a three.js scene, and draws it every frame.
 //
-// It renders as Studio's viewers did on three.js r147, so what Studio shows and what the Engine shows match: colours
-// are taken as written (no colour management) and output as sRGB, and light intensities are scaled to r147's legacy
+// It renders as Studio's viewers did on three.js r147, so what Studio shows and what the Engine shows match: colors
+// are taken as written (no color management) and output as sRGB, and light intensities are scaled to r147's legacy
 // units (sky.ts). Retuning to physically based light is a separate, deliberate step.
 import './legacy-look.ts'
 import type { World } from 'miniplex'

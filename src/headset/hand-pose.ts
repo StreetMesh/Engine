@@ -1,5 +1,5 @@
 // The hand held the way Meta's microgestures expect: curled, from a relaxed curl to a full fist, with the arm doing
-// the aiming. Plain maths on joint positions, so it can be tested without a headset. Ported from Studio's
+// the aiming. Plain math on joint positions, so it can be tested without a headset. Ported from Studio's
 // resources/js/xr/hand-pose.js.
 import type { Point } from './player-rig.ts'
 

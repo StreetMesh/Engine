@@ -47,8 +47,8 @@ changes when the asset is updated, so scenes don't either.
 | `title` | yes | What it's called, for people |
 | `files` | yes | Its files (below) |
 | `source` | no | Where it came from (below). Absent, it was made by hand and its files are in the repository's `assets/` |
-| `attribution` | no | Credit the Engine shows while the asset is in view, as its licence asks |
-| `licence` | no | The SPDX identifier of its licence, when it isn't the Experience's own |
+| `attribution` | no | Credit the Engine shows while the asset is in view, as its license asks |
+| `license` | no | The SPDX identifier of its license, when it isn't the Experience's own |
 
 ### Types
 
@@ -65,7 +65,7 @@ changes when the asset is updated, so scenes don't either.
 | `sha256` | yes | The file's SHA-256, 64 lowercase hex digits |
 | `bytes` | yes | The file's size |
 | `level` | for a GLB | 0 for the model as built, then 1, 2… each coarser |
-| `geometric_error_m` | for a GLB | How far the level's outline strays from level 0, in metres: 0 for level 0. The Engine shows a level once that error spans fewer than two pixels, so it can choose a level before fetching anything |
+| `geometric_error_m` | for a GLB | How far the level's outline strays from level 0, in meters: 0 for level 0. The Engine shows a level once that error spans fewer than two pixels, so it can choose a level before fetching anything |
 | `triangles` | no | The level's triangle count, for budgets |
 
 ### Sources

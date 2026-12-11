@@ -94,7 +94,7 @@ it('the aim runs through the middle of the fist, setting off level with the knuc
     }
     const { origin, direction } = aimFrom(fist)
     const fromKnuckle = { x: origin.x - fist.knuckle.x, y: origin.y - fist.knuckle.y, z: origin.z - fist.knuckle.z }
-    expect(Math.abs(origin.x), 'centred side to side').toBeLessThan(1e-9)
+    expect(Math.abs(origin.x), 'centerd side to side').toBeLessThan(1e-9)
     expect(origin.y, `below the knuckles, into the fist: ${origin.y}`).toBeLessThan(fist.knuckle.y - 0.02)
     const ahead = fromKnuckle.x * direction.x + fromKnuckle.y * direction.y + fromKnuckle.z * direction.z
     expect(Math.abs(ahead), `no nearer the hand than the knuckles: ${ahead}`).toBeLessThan(1e-9)

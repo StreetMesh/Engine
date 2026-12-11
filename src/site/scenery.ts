@@ -29,7 +29,7 @@ export function groundMeshes(ground: Ground, map: MapPaint | null, snowfall: Sno
 }
 
 // Paints the map over the ground's own surface, so it follows the terrain and never fights it for depth, and under any
-// snow lying on it: the snow's hook runs first, and the map goes in straight after the ground's own colour, ahead of
+// snow lying on it: the snow's hook runs first, and the map goes in straight after the ground's own color, ahead of
 // the snow's.
 function paintedGround(material: THREE.MeshStandardMaterial, map: MapPaint | null): THREE.MeshStandardMaterial {
     if (!map) return material
@@ -66,7 +66,7 @@ function landGeometry(ground: Ground): THREE.BufferGeometry {
         }
     }
 
-    // Each normal leans away from the slope across its neighbours.
+    // Each normal leans away from the slope across its neighbors.
     const normals = new Float32Array(samples * samples * 3)
     const height = (column: number, row: number) => positions[(clamp(row, samples) * samples + clamp(column, samples)) * 3 + 1]!
     const normal = new THREE.Vector3()

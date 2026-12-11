@@ -2,7 +2,7 @@
 // so the thumb rests on the side of the index finger, and tap the thumb there to bring up the arc. Aim with the arm,
 // and tap again to go there. Swipe the thumb left or right along the finger to turn, forward or back to take a step.
 // Opening the hand, pointing the index finger or rolling the wrist more than 45° puts the arc away. The headset
-// recognises the taps and swipes itself; this decides what they mean. Plain maths, so it can be tested without a
+// recognizes the taps and swipes itself; this decides what they mean. Plain math, so it can be tested without a
 // headset. Ported from Studio's resources/js/xr/hand-locomotion.js.
 //
 // https://developers.meta.com/horizon/design/locomotion-input-maps/

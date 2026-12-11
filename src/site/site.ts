@@ -18,7 +18,7 @@ const PLANNED_MARGIN_M = 60
 const PLANNED_STEP_M = 50
 const STARTING_HALF_M = 100
 
-// The area a Site's placements are planned over, in its own metres: x from west to east, z from north to south.
+// The area a Site's placements are planned over, in its own meters: x from west to east, z from north to south.
 export interface PlanArea {
     west: number
     east: number

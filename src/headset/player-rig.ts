@@ -1,6 +1,6 @@
 // Where the person stands in the world. The headset reports the head relative to the floor of the real room;
 // the rig is that room's place and heading in the world, so teleporting and turning move the room and walking
-// around in it (6DoF) keeps working. Plain maths, so it can be tested without a headset. Ported from Studio's
+// around in it (6DoF) keeps working. Plain math, so it can be tested without a headset. Ported from Studio's
 // resources/js/xr/player-rig.js.
 //
 // A positive yaw turns the view to the left.
