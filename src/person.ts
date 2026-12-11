@@ -4,6 +4,7 @@
 import { VRMCoreLoaderPlugin, type VRMCore } from '@pixiv/three-vrm-core'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { seenSharply } from './legacy-look.ts'
 
 // How far each arm hangs below the T pose's level.
 const ARMS_DOWN = (72 * Math.PI) / 180
@@ -24,7 +25,7 @@ export async function loadPerson(bytes: ArrayBuffer): Promise<THREE.Object3D> {
         // A lens is faintly see-through for apps that can't refract; here it refracts, which three.js does only for a
         // surface drawn solid.
         for (const material of [(part as THREE.Mesh).material ?? []].flat() as THREE.MeshPhysicalMaterial[]) {
-            if (material.transmission > 0) Object.assign(material, { transparent: false, opacity: 1 })
+            if (material.transmission > 0) Object.assign(seenSharply(material), { transparent: false, opacity: 1 })
         }
     })
     return person.scene
