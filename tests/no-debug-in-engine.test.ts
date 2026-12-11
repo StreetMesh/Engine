@@ -20,8 +20,11 @@ it("never reads the page's address or puts itself on the page", () => {
     expect(offending).toEqual([])
 })
 
-it('publishes only its source, never the dev page', () => {
+it('publishes only what it compiles from src/, never the dev page', () => {
     const { files } = JSON.parse(readFileSync(join(SOURCE, '..', 'package.json'), 'utf8')) as { files: string[] }
+    const { include, compilerOptions } = JSON.parse(readFileSync(join(SOURCE, '..', 'tsconfig.package.json'), 'utf8')) as { include: string[]; compilerOptions: { rootDir: string } }
     expect(files).not.toContain('dev')
-    expect(files).toContain('src')
+    expect(files).toContain('dist')
+    expect(include).toEqual(['src'])
+    expect(compilerOptions.rootDir).toBe('src')
 })
