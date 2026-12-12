@@ -1,0 +1,11 @@
+{
+  "archiveScript" : "",
+  "deleteScript" : "",
+  "openActionID" : "auto",
+  "runScript" : "npm run dev",
+  "scripts" : [
+
+  ],
+  "setupScript" : "bash \"${SUPACODE_WORKTREE_PATH:-$PWD}\/bin\/supacode-setup\"",
+  "worktreeBaseRef" : "origin\/main"
+}
