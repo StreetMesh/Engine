@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+#
+# Supacode setup script for the StreetMesh Engine.
+#
+# Supacode has already created the worktree and its branch. This provisions the rest:
+# dependencies, and the examples' pinned files, which git ignores, cloned from the
+# primary checkout so the dev page has something to open.
+#
+#   Supacode runs it as this repository's Setup script, per supacode.json.
+#
+#   Preview, from a terminal inside the worktree:
+#     bin/supacode-setup --dry-run
+#
+# Re-running is safe: it installs again and copies only what's missing.
+
+set -euo pipefail
+
+DRY_RUN=0
+if [ "${1:-}" = "--dry-run" ]; then DRY_RUN=1; fi
+
+say() { printf '%s\n' "$*"; }
+step() { printf '\n==> %s\n' "$*"; }
+refuse() { printf '\nRefusing: %s\n' "$*" >&2; exit 1; }
+realdir() { [ -n "$1" ] && (cd "$1" 2>/dev/null && pwd -P); }
+
+WORKTREE="$(realdir "${SUPACODE_WORKTREE_PATH:-$PWD}")" || refuse "no worktree at ${SUPACODE_WORKTREE_PATH:-$PWD}."
+COMMON_DIR="$(realdir "$(git -C "$WORKTREE" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)")" \
+  || refuse "$WORKTREE is not a git checkout."
+ROOT="$(realdir "${SUPACODE_ROOT_PATH:-$(dirname "$COMMON_DIR")}")" || refuse "no primary checkout at ${SUPACODE_ROOT_PATH:-}."
+[ "$WORKTREE" != "$ROOT" ] || refuse "$WORKTREE is the primary checkout, not a worktree."
+
+say "Provisioning worktree \"$(basename "$WORKTREE")\""
+say "  Path:    $WORKTREE"
+say "  Branch:  $(git -C "$WORKTREE" branch --show-current)"
+say "  Assets:  cloned from $ROOT/examples"
+
+if [ "$DRY_RUN" = 1 ]; then
+  say ""
+  say "Dry run: nothing was changed."
+  exit 0
+fi
+
+step "Installing npm dependencies"
+(cd "$WORKTREE" && npm install)
+
+step "Cloning the examples' pinned files from $ROOT"
+for assets in "$ROOT"/examples/*/assets; do
+  example="$(basename "$(dirname "$assets")")"
+  [ -d "$WORKTREE/examples/$example/assets" ] || continue
+  for file in "$assets"/*; do
+    [ -f "$file" ] || continue
+    target="$WORKTREE/examples/$example/assets/$(basename "$file")"
+    if [ -e "$target" ]; then continue; fi
+    # A clone where the disk can make one, so the files take no room until they change.
+    cp -c "$file" "$target" 2>/dev/null || cp "$file" "$target"
+    say "  copy  examples/$example/assets/$(basename "$file")"
+  done
+done
+
+step "Ready: npm run dev opens the dev page at http://localhost:5199/dev/"
